@@ -1,13 +1,11 @@
 # Status - Server
 
-Updated: 2026-11-29 08:38:08  
+Updated: 2026-11-29 09:43:39  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Samos | SQLite | 83 | 8 | 75 | ⏳ |
-| Jabko | SQLite | 82 | 15 | 67 | ⏳ |
-| Gamer | SQLite | 186 | 23 | 163 | ⏳ |
+| Gamer | SQLite | 186 | 37 | 149 | ⏳ |
 | Alldo | SQLite | 128 | 24 | 104 | ⏳ |
 | Total | SQLite | 508 | 17 | 491 | ⏳ |
 | Life4 | SQLite | 56 | 26 | 30 | ⏳ |
@@ -15,4 +13,4 @@ All finished: no
 | Svet | SQLite | 140 | 35 | 105 | ⏳ |
 | Maste | SQLite | 71 | 34 | 37 | ⏳ |
 | Magnu | SQLite | 38 | 8 | 30 | ⏳ |
-| **Total: 10** | **16,2 %** | **1394** | **226** | **1168** | **0/10 ✅** |
+| **Total: 8** | **17,7 %** | **1229** | **217** | **1012** | **0/8 ✅** |
