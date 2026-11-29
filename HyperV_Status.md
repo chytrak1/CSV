@@ -1,13 +1,13 @@
 # Status - HyperV
 
-Updated: 2026-11-29 17:14:56  
+Updated: 2026-11-29 18:08:08  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Samos | SQLite | 83 | 75 | 8 | ⏳ |
+| Samos | SQLite | 83 | 83 | 0 | ✅ |
 | Jabko | SQLite | 82 | 82 | 0 | ✅ |
-| Lanco | SQLite | 400 | 150 | 250 | ⏳ |
-| I | SQLite | 400 | 182 | 218 | ⏳ |
-| Hisen | SQLite | 400 | 108 | 292 | ⏳ |
-| **Total: 5** | **43,7 %** | **1365** | **597** | **768** | **1/5 ✅** |
+| Lanco | SQLite | 400 | 162 | 238 | ⏳ |
+| I | SQLite | 400 | 196 | 204 | ⏳ |
+| Hisen | SQLite | 400 | 120 | 280 | ⏳ |
+| **Total: 5** | **47,1 %** | **1365** | **643** | **722** | **2/5 ✅** |
