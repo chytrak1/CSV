@@ -1,6 +1,6 @@
 # Status - Server
 
-Updated: 2026-11-30 18:15:24  
+Updated: 2026-11-30 18:38:03  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
@@ -10,5 +10,5 @@ All finished: no
 | Kiehl | SQLite | 103 | 103 | 0 | ✅ |
 | Svet | SQLite | 140 | 140 | 0 | ✅ |
 | Maste | SQLite | 71 | 71 | 0 | ✅ |
-| Magnu | SQLite | 38 | 13 | 25 | ⏳ |
-| **Total: 6** | **77,0 %** | **791** | **609** | **182** | **3/6 ✅** |
+| Magnu | SQLite | 38 | 38 | 0 | ✅ |
+| **Total: 6** | **80,2 %** | **791** | **634** | **157** | **4/6 ✅** |
