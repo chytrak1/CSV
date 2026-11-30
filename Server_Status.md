@@ -1,16 +1,16 @@
 # Status - Server
 
-Updated: 2026-11-30 11:37:27  
+Updated: 2026-11-30 13:05:06  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Gamer | SQLite | 160 | 93 | 67 | ⏳ |
-| Alldo | SQLite | 101 | 90 | 11 | ⏳ |
-| Total | SQLite | 383 | 91 | 292 | ⏳ |
-| Life4 | SQLite | 56 | 43 | 13 | ⏳ |
-| Kiehl | SQLite | 103 | 62 | 41 | ⏳ |
-| Svet | SQLite | 140 | 62 | 78 | ⏳ |
-| Maste | SQLite | 71 | 59 | 12 | ⏳ |
+| Gamer | SQLite | 160 | 116 | 44 | ⏳ |
+| Alldo | SQLite | 101 | 100 | 1 | ⏳ |
+| Total | SQLite | 383 | 115 | 268 | ⏳ |
+| Life4 | SQLite | 56 | 51 | 5 | ⏳ |
+| Kiehl | SQLite | 103 | 77 | 26 | ⏳ |
+| Svet | SQLite | 140 | 78 | 62 | ⏳ |
+| Maste | SQLite | 71 | 69 | 2 | ⏳ |
 | Magnu | SQLite | 38 | 2 | 36 | ⏳ |
-| **Total: 8** | **47,7 %** | **1052** | **502** | **550** | **0/8 ✅** |
+| **Total: 8** | **57,8 %** | **1052** | **608** | **444** | **0/8 ✅** |
