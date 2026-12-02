@@ -1,16 +1,16 @@
 # Status - Server
 
-Updated: 2026-12-01 23:58:14  
-All finished: yes
+Updated: 2026-12-02 01:22:22  
+All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Life4 | SQLite | 58 | 58 | 0 | ✅ |
-| Kiehl | SQLite | 105 | 105 | 0 | ✅ |
-| Svet | SQLite | 142 | 142 | 0 | ✅ |
+| Life4 | SQLite | 58 | 9 | 49 | ⏳ |
+| Kiehl | SQLite | 105 | 14 | 91 | ⏳ |
+| Svet | SQLite | 142 | 14 | 128 | ⏳ |
 | O | SQLite | 3 | 3 | 0 | ✅ |
-| Maste | SQLite | 72 | 72 | 0 | ✅ |
-| Lundh | SQLite | 400 | 400 | 0 | ✅ |
-| Two | SQLite | 138 | 138 | 0 | ✅ |
-| Magnu | SQLite | 38 | 38 | 0 | ✅ |
-| **Total: 8** | **100,0 %** | **956** | **956** | **0** | **8/8 ✅** |
+| Maste | SQLite | 72 | 13 | 59 | ⏳ |
+| Lundh | SQLite | 400 | 13 | 387 | ⏳ |
+| Two | SQLite | 138 | 7 | 131 | ⏳ |
+| Magnu | SQLite | 38 | 7 | 31 | ⏳ |
+| **Total: 8** | **8,4 %** | **956** | **80** | **876** | **1/8 ✅** |
