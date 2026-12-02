@@ -1,11 +1,11 @@
 # Status - HyperV
 
-Updated: 2026-12-02 19:39:28  
+Updated: 2026-12-02 20:22:10  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Lanco | SQLite | 400 | 398 | 2 | ⏳ |
-| I | SQLite | 400 | 366 | 34 | ⏳ |
-| Hisen | SQLite | 400 | 339 | 61 | ⏳ |
-| **Total: 3** | **91,9 %** | **1200** | **1103** | **97** | **0/3 ✅** |
+| Lanco | SQLite | 400 | 400 | 0 | ✅ |
+| I | SQLite | 400 | 387 | 13 | ⏳ |
+| Hisen | SQLite | 400 | 361 | 39 | ⏳ |
+| **Total: 3** | **95,7 %** | **1200** | **1148** | **52** | **1/3 ✅** |
