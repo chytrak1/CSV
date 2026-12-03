@@ -1,18 +1,17 @@
 # Status - Server
 
-Updated: 2026-12-03 01:53:16  
+Updated: 2026-12-03 11:02:10  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Lenov | SQLite | 8 | 0 | 8 | ⏳ |
-| C | SQLite | 400 | 12 | 388 | ⏳ |
-| Life4 | SQLite | 60 | 11 | 49 | ⏳ |
-| Kiehl | SQLite | 105 | 16 | 89 | ⏳ |
-| Svet | SQLite | 142 | 16 | 126 | ⏳ |
-| O | SQLite | 43 | 8 | 35 | ⏳ |
-| Maste | SQLite | 72 | 14 | 58 | ⏳ |
-| Lundh | SQLite | 500 | 16 | 484 | ⏳ |
-| Two | SQLite | 138 | 12 | 126 | ⏳ |
-| Magnu | SQLite | 38 | 8 | 30 | ⏳ |
-| **Total: 10** | **7,5 %** | **1506** | **113** | **1393** | **0/10 ✅** |
+| C | SQLite | 400 | 53 | 347 | ⏳ |
+| Life4 | SQLite | 57 | 40 | 17 | ⏳ |
+| Kiehl | SQLite | 105 | 55 | 50 | ⏳ |
+| Svet | SQLite | 141 | 56 | 85 | ⏳ |
+| O | SQLite | 43 | 31 | 12 | ⏳ |
+| Maste | SQLite | 72 | 47 | 25 | ⏳ |
+| Lundh | SQLite | 500 | 32 | 468 | ⏳ |
+| Two | SQLite | 138 | 23 | 115 | ⏳ |
+| Magnu | SQLite | 38 | 16 | 22 | ⏳ |
+| **Total: 9** | **23,6 %** | **1494** | **353** | **1141** | **0/9 ✅** |
