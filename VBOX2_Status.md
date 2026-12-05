@@ -1,10 +1,10 @@
 # Status - VBOX2
 
-Updated: 2026-12-05 18:26:47  
-All finished: no
+Updated: 2026-12-05 18:42:00  
+All finished: yes
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| C | SQLite | 400 | 398 | 2 | ⏳ |
-| C2 | SQLite | 400 | 390 | 10 | ⏳ |
-| **Total: 2** | **98,5 %** | **800** | **788** | **12** | **0/2 ✅** |
+| C | SQLite | 400 | 400 | 0 | ✅ |
+| C2 | SQLite | 400 | 400 | 0 | ✅ |
+| **Total: 2** | **100,0 %** | **800** | **800** | **0** | **2/2 ✅** |
