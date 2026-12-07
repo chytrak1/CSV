@@ -1,6 +1,6 @@
 # Status - Server
 
-Updated: 2026-12-07 22:28:04  
+Updated: 2026-12-07 22:41:38  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
@@ -10,8 +10,8 @@ All finished: no
 | Svet2 | SQLite | 289 | 289 | 0 | ✅ |
 | Svet-2 | SQLite | 289 | 289 | 0 | ✅ |
 | Maste | SQLite | 72 | 72 | 0 | ✅ |
-| Lundh | SQLite | 400 | 377 | 23 | ⏳ |
+| Lundh | SQLite | 400 | 397 | 3 | ⏳ |
 | Two | SQLite | 138 | 138 | 0 | ✅ |
 | Magnu | SQLite | 38 | 38 | 0 | ✅ |
 | Be | SQLite | 311 | 311 | 0 | ✅ |
-| **Total: 9** | **98,7 %** | **1712** | **1689** | **23** | **8/9 ✅** |
+| **Total: 9** | **99,8 %** | **1712** | **1709** | **3** | **8/9 ✅** |
