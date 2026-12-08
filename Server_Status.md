@@ -1,17 +1,17 @@
 # Status - Server
 
-Updated: 2026-12-07 23:59:59  
-All finished: yes
+Updated: 2026-12-08 08:48:30  
+All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Svet | SQLite | 141 | 141 | 0 | ✅ |
-| O | SQLite | 34 | 34 | 0 | ✅ |
-| Svet2 | SQLite | 289 | 289 | 0 | ✅ |
-| Svet-2 | SQLite | 289 | 289 | 0 | ✅ |
-| Maste | SQLite | 72 | 72 | 0 | ✅ |
-| Lundh | SQLite | 400 | 400 | 0 | ✅ |
-| Two | SQLite | 138 | 138 | 0 | ✅ |
-| Magnu | SQLite | 38 | 38 | 0 | ✅ |
-| Be | SQLite | 311 | 311 | 0 | ✅ |
-| **Total: 9** | **100,0 %** | **1712** | **1712** | **0** | **9/9 ✅** |
+| Svet | SQLite | 141 | 56 | 85 | ⏳ |
+| O | SQLite | 34 | 28 | 6 | ⏳ |
+| Svet2 | SQLite | 289 | 56 | 233 | ⏳ |
+| Svet-2 | SQLite | 289 | 56 | 233 | ⏳ |
+| Maste | SQLite | 72 | 49 | 23 | ⏳ |
+| Lundh | SQLite | 400 | 56 | 344 | ⏳ |
+| Two | SQLite | 138 | 36 | 102 | ⏳ |
+| Magnu | SQLite | 38 | 28 | 10 | ⏳ |
+| Be | SQLite | 310 | 55 | 255 | ⏳ |
+| **Total: 9** | **24,5 %** | **1711** | **420** | **1291** | **0/9 ✅** |
