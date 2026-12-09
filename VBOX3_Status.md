@@ -1,9 +1,9 @@
 # Status - VBOX3
 
-Updated: 2026-12-10 00:13:48  
+Updated: 2026-12-10 00:35:36  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Mobil | SQLite | 4000 | 25 | 3975 | ⏳ |
-| **Total: 1** | **0,6 %** | **4000** | **25** | **3975** | **0/1 ✅** |
+| Mobil | SQLite | 4000 | 61 | 3939 | ⏳ |
+| **Total: 1** | **1,5 %** | **4000** | **61** | **3939** | **0/1 ✅** |
