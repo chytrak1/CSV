@@ -40,45 +40,50 @@
     --shadow: none; --glow: 0 0 18px rgba(229,56,59,.35);
     --s1:#eb6263; --s2:#338ced; --s3:#d28e05; --s4:#00a888; --s5:#9887ef; --s6:#e24d8b; --s7:#0aac23; --s8:#5a5a5a;
   }
-  [data-theme="zlata"] {
-    --page: #0b0a08; --surface: #16140f; --border: #2e281b; --grid: #1f1c15;
-    --ink: #f3ead6; --ink-2: #a89c80; --ink-3: #7a705a; --title: #e3c25b;
-    --done: #d4af37; --track: #2e2a20;
-    --good: #f5dc85; --good-bg: #2e2712; --good-ink: #e8c862; --warn-bg: #2a261c; --warn-ink: #cdbf9c;
-    --shadow: none; --glow: 0 0 18px rgba(212,175,55,.25);
-    --s1:#b8902a; --s2:#338ced; --s3:#e76624; --s4:#00a888; --s5:#9887ef; --s6:#e24d8b; --s7:#0aac23; --s8:#5b5444;
+  /* ----- Grafit: neutrální tmavě šedá, fialový akcent (styl moderních boardů) ----- */
+  [data-theme="grafit"] {
+    --page: #0f1012; --surface: #17181b; --border: #26282d; --grid: #1e2024;
+    --ink: #ececef; --ink-2: #9b9da6; --ink-3: #70737c; --title: var(--ink);
+    --done: #9887ef; --track: #2a2c32;
+    --good: #0aac23; --good-bg: #12301a; --good-ink: #53c556; --warn-bg: #33270b; --warn-ink: #f2c25a;
+    --shadow: none; --glow: none;
+    --s1:#9887ef; --s2:#e76624; --s3:#338ced; --s4:#00a888; --s5:#d28e05; --s6:#e24d8b; --s7:#0aac23; --s8:#5d6068;
   }
-  [data-theme="zlata-svetla"] {
-    --page: #f7f3ea; --surface: #fffdf8; --border: #e8dfcc; --grid: #f2ecdf;
-    --ink: #2b2416; --ink-2: #7a6d55; --ink-3: #a3967c; --title: #8a6508;
-    --done: #b8860b; --track: #ece3cf;
-    --good: #7a5a06; --good-bg: #f6edd5; --good-ink: #7a5a06; --warn-bg: #f1ebdd; --warn-ink: #6d604a;
-    --shadow: 0 1px 3px rgba(80,60,20,.08); --glow: none;
-    --s1:#b8860b; --s2:#257de0; --s3:#f47230; --s4:#00b894; --s5:#008a17; --s6:#ee7fac; --s7:#6a4ce2; --s8:#b5ab98;
+  /* ----- Oceán: temně modrá navy, tyrkysový akcent ----- */
+  [data-theme="ocean"] {
+    --page: #0a111d; --surface: #111b2b; --border: #1f2d44; --grid: #172337;
+    --ink: #e8eff8; --ink-2: #8fa2bc; --ink-3: #637794; --title: var(--ink);
+    --done: #00a888; --track: #1f2d44;
+    --good: #0aac23; --good-bg: #0f2a22; --good-ink: #4fd6a0; --warn-bg: #2e2810; --warn-ink: #f2c25a;
+    --shadow: none; --glow: none;
+    --s1:#00a888; --s2:#e76624; --s3:#338ced; --s4:#d28e05; --s5:#9887ef; --s6:#e24d8b; --s7:#0aac23; --s8:#56677f;
   }
-  [data-theme="les"] {
-    --page: #f1f5f1; --surface: #ffffff; --border: #dde6dd; --grid: #edf2ed;
-    --ink: #17241b; --ink-2: #5c6b60; --ink-3: #8a978d; --title: #0b6b1c;
-    --done: #008a17; --track: #e0e8e0;
-    --good: #008a17; --good-bg: #e3f3e5; --good-ink: #006c10; --warn-bg: #fff4dc; --warn-ink: #8a5a00;
-    --shadow: 0 1px 3px rgba(20,60,30,.07); --glow: none;
-    --s1:#008a17; --s2:#257de0; --s3:#f47230; --s4:#6a4ce2; --s5:#00b894; --s6:#f2a600; --s7:#ee7fac; --s8:#a3ada5;
+  /* ----- Karbon: téměř čistá černá, oranžový akcent, jemná záře ----- */
+  [data-theme="karbon"] {
+    --page: #070707; --surface: #121212; --border: #232323; --grid: #1a1a1a;
+    --ink: #f4f4f4; --ink-2: #9a9a9a; --ink-3: #6c6c6c; --title: #ffffff;
+    --done: #e76624; --track: #2a2a2a;
+    --good: #0aac23; --good-bg: #12301a; --good-ink: #53c556; --warn-bg: #2b2b2b; --warn-ink: #d9d9d9;
+    --shadow: none; --glow: 0 0 16px rgba(231,102,36,.30);
+    --s1:#e76624; --s2:#338ced; --s3:#00a888; --s4:#9887ef; --s5:#d28e05; --s6:#e24d8b; --s7:#0aac23; --s8:#575757;
   }
-  [data-theme="zapad"] {
-    --page: #fbf5ef; --surface: #ffffff; --border: #f0e2d4; --grid: #f8efe6;
-    --ink: #2a1d14; --ink-2: #7a6557; --ink-3: #a8917f; --title: #c4501c;
-    --done: #f47230; --track: #f3e4d6;
-    --good: #0aac23; --good-bg: #e6f6e9; --good-ink: #006c10; --warn-bg: #fdeadb; --warn-ink: #9a4210;
-    --shadow: 0 1px 3px rgba(120,60,20,.08); --glow: none;
-    --s1:#f47230; --s2:#257de0; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#b9a99b;
+  /* ----- Břidlice: světlá, chladná šedomodrá, indigo akcent ----- */
+  [data-theme="bridlice"] {
+    --page: #eef1f6; --surface: #ffffff; --border: #dfe4ec; --grid: #f1f4f8;
+    --ink: #151a26; --ink-2: #5d6779; --ink-3: #8b94a5; --title: var(--ink);
+    --done: #6a4ce2; --track: #e3e8f0;
+    --good: #0aac23; --good-bg: #e6f6e9; --good-ink: #006c10; --warn-bg: #fff4dc; --warn-ink: #8a5a00;
+    --shadow: 0 1px 2px rgba(21,26,38,.05), 0 2px 6px rgba(21,26,38,.05); --glow: none;
+    --s1:#6a4ce2; --s2:#f47230; --s3:#257de0; --s4:#00b894; --s5:#f2a600; --s6:#ee7fac; --s7:#008a17; --s8:#9aa3b2;
   }
-  [data-theme="pulnoc"] {
-    --page: #0b0918; --surface: #1a1630; --border: #2e2850; --grid: #221d3d;
-    --ink: #ece9ff; --ink-2: #9d97c4; --ink-3: #6f6a96; --title: #b3a6ff;
-    --done: #9887ef; --track: #2c2650;
-    --good: #0aac23; --good-bg: #1d2b33; --good-ink: #5fd48a; --warn-bg: #2c2650; --warn-ink: #d0c9ff;
-    --shadow: none; --glow: 0 0 18px rgba(152,135,239,.3);
-    --s1:#9887ef; --s2:#e76624; --s3:#338ced; --s4:#00a888; --s5:#d28e05; --s6:#e24d8b; --s7:#0aac23; --s8:#57527a;
+  /* ----- Papír: minimalistická světlá, černé ukazatele ----- */
+  [data-theme="papir"] {
+    --page: #faf9f7; --surface: #ffffff; --border: #e8e6e1; --grid: #f4f3f0;
+    --ink: #1a1918; --ink-2: #6b6964; --ink-3: #98958e; --title: var(--ink);
+    --done: #1a1918; --track: #ebe9e4;
+    --good: #0aac23; --good-bg: #e6f6e9; --good-ink: #006c10; --warn-bg: #fff4dc; --warn-ink: #8a5a00;
+    --shadow: 0 1px 2px rgba(26,25,24,.04); --glow: none;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#a8a59d;
   }
   * { box-sizing: border-box; }
   body { margin: 0; transition: background .2s; font: 14px/1.45 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--page); color: var(--ink); }
@@ -183,7 +188,7 @@ const FILES = [
 const REFRESH_SECONDS = 60;
 const MAX_SLICES = 7;   // víc aplikací se v koláči sloučí do "Ostatní"
 
-// Barevná varianta: "klasik", "tmava", "cerna-cervena", "zlata", "zlata-svetla", "les", "zapad", "pulnoc"
+// Barevná varianta: "klasik", "tmava", "cerna-cervena", "grafit", "ocean", "karbon", "bridlice", "papir"
 const THEME = "tmava";
 // Zobrazit v hlavičce přepínač variant (volba se pamatuje v prohlížeči)? true / false
 const SHOW_THEME_PICKER = true;
@@ -343,13 +348,14 @@ function renderKpis(results) {
 }
 
 /* ---- barevné varianty ---- */
-const THEMES = { "klasik": "Klasik", "tmava": "Tmavá", "cerna-cervena": "Černá & červená", "zlata": "Zlatá", "zlata-svetla": "Zlatá světlá", "les": "Les", "zapad": "Západ slunce", "pulnoc": "Půlnoc" };
+const THEMES = { "klasik": "Klasik", "tmava": "Tmavá", "cerna-cervena": "Černá & červená", "grafit": "Grafit", "ocean": "Oceán", "karbon": "Karbon", "bridlice": "Břidlice", "papir": "Papír" };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 function applyTheme(t) { document.documentElement.setAttribute("data-theme", THEMES[t] ? t : "klasik"); }
 (function initTheme() {
   const sel = document.getElementById("themeSel");
   const urlT = new URLSearchParams(location.search).get("theme");
-  const t = urlT || (SHOW_THEME_PICKER && store.get("theme")) || THEME;
+  let t = urlT || (SHOW_THEME_PICKER && store.get("theme")) || THEME;
+  if (!THEMES[t]) t = THEMES[THEME] ? THEME : "klasik";
   applyTheme(t);
   if (!SHOW_THEME_PICKER) { sel.remove(); return; }
   sel.innerHTML = Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${k === t ? "selected" : ""}>🎨 ${v}</option>`).join("");
