@@ -1,11 +1,11 @@
 # Status - HyperV
 
-Updated: 2026-12-11 23:38:32  
+Updated: 2026-12-12 00:14:33  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Svet2 | SQLite | 2000 | 334 | 1666 | ⏳ |
-| I | SQLite | 2000 | 477 | 1523 | ⏳ |
-| Hisen | SQLite | 2000 | 508 | 1492 | ⏳ |
-| **Total: 3** | **22,0 %** | **6000** | **1319** | **4681** | **0/3 ✅** |
+| Svet2 | SQLite | 2000 | 0 | 2000 | ⏳ |
+| I | SQLite | 2000 | 0 | 2000 | ⏳ |
+| Hisen | SQLite | 2000 | 11 | 1989 | ⏳ |
+| **Total: 3** | **0,2 %** | **6000** | **11** | **5989** | **0/3 ✅** |
