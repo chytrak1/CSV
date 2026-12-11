@@ -1,9 +1,9 @@
 # Status - VBOX4
 
-Updated: 2026-12-11 11:34:11  
-All finished: no
+Updated: 2026-12-11 11:50:28  
+All finished: yes
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Casje | SQLite | 161 | 160 | 1 | ⏳ |
-| **Total: 1** | **99,4 %** | **161** | **160** | **1** | **0/1 ✅** |
+| Casje | SQLite | 161 | 161 | 0 | ✅ |
+| **Total: 1** | **100,0 %** | **161** | **161** | **0** | **1/1 ✅** |
