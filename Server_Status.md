@@ -1,14 +1,14 @@
 # Status - Server
 
-Updated: 2026-12-12 15:50:54  
+Updated: 2026-12-12 17:18:55  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
 | Maste | SQLite | 71 | 71 | 0 | ✅ |
-| Lundh | SQLite | 400 | 214 | 186 | ⏳ |
-| Two | SQLite | 137 | 110 | 27 | ⏳ |
+| Lundh | SQLite | 400 | 250 | 150 | ⏳ |
+| Two | SQLite | 137 | 130 | 7 | ⏳ |
 | Magnu | SQLite | 38 | 38 | 0 | ✅ |
-| Be | SQLite | 315 | 155 | 160 | ⏳ |
-| Casje | SQLite | 161 | 155 | 6 | ⏳ |
-| **Total: 6** | **66,2 %** | **1122** | **743** | **379** | **2/6 ✅** |
+| Be | SQLite | 315 | 190 | 125 | ⏳ |
+| Casje | SQLite | 161 | 161 | 0 | ✅ |
+| **Total: 6** | **74,9 %** | **1122** | **840** | **282** | **3/6 ✅** |
