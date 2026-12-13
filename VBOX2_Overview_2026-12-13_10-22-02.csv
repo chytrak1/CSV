@@ -1,0 +1,4 @@
+App;Source;DailyLimit;Done;Remaining;OK
+C;SQLite;2000;66;1934;True
+C2;SQLite;2000;96;1904;True
+C3;SQLite;2000;104;1896;True
