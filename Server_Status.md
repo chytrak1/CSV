@@ -1,13 +1,12 @@
 # Status - Server
 
-Updated: 2026-12-16 17:31:13  
+Updated: 2026-12-16 18:19:22  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Two | SQLite | 137 | 131 | 6 | ⏳ |
-| Prima | SQLite | 300 | 237 | 63 | ⏳ |
+| Prima | SQLite | 300 | 266 | 34 | ⏳ |
 | Magnu | SQLite | 38 | 38 | 0 | ✅ |
-| Be | SQLite | 315 | 268 | 47 | ⏳ |
+| Be | SQLite | 315 | 298 | 17 | ⏳ |
 | Casje | SQLite | 161 | 161 | 0 | ✅ |
-| **Total: 5** | **87,8 %** | **951** | **835** | **116** | **2/5 ✅** |
+| **Total: 4** | **93,7 %** | **814** | **763** | **51** | **2/4 ✅** |
