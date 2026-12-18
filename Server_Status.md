@@ -1,12 +1,12 @@
 # Status - Server
 
-Updated: 2026-12-18 16:03:56  
+Updated: 2026-12-18 17:02:12  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
 | Magnu | SQLite | 37 | 37 | 0 | ✅ |
-| Be | SQLite | 314 | 255 | 59 | ⏳ |
-| Hisen | SQLite | 4000 | 281 | 3719 | ⏳ |
+| Be | SQLite | 314 | 285 | 29 | ⏳ |
+| Hisen | SQLite | 4000 | 311 | 3689 | ⏳ |
 | Casje | SQLite | 160 | 160 | 0 | ✅ |
-| **Total: 4** | **16,2 %** | **4511** | **733** | **3778** | **2/4 ✅** |
+| **Total: 4** | **17,6 %** | **4511** | **793** | **3718** | **2/4 ✅** |
