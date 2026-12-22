@@ -1,0 +1,4 @@
+App;Source;DailyLimit;Done;Remaining;OK
+Prima;SQLite;4000;356;3644;True
+Mobil;SQLite;4000;368;3632;True
+Casje;SQLite;160;160;0;True
