@@ -1,11 +1,11 @@
 # Status - Server
 
-Updated: 2026-12-23 16:18:02  
+Updated: 2026-12-23 17:01:11  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Prima | SQLite | 4000 | 414 | 3586 | ⏳ |
-| Mobil | SQLite | 4000 | 412 | 3588 | ⏳ |
+| Prima | SQLite | 4000 | 450 | 3550 | ⏳ |
+| Mobil | SQLite | 4000 | 448 | 3552 | ⏳ |
 | Casje | SQLite | 160 | 160 | 0 | ✅ |
-| **Total: 3** | **12,1 %** | **8160** | **986** | **7174** | **1/3 ✅** |
+| **Total: 3** | **13,0 %** | **8160** | **1058** | **7102** | **1/3 ✅** |
