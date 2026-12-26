@@ -1,11 +1,11 @@
 # Status - Server
 
-Updated: 2026-12-26 02:10:53  
+Updated: 2026-12-26 07:04:18  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Casje | SQLite | 160 | 55 | 105 | ⏳ |
-| Mobil | SQLite | 4000 | 64 | 3936 | ⏳ |
-| Ho365 | SQLite | 4000 | 42 | 3958 | ⏳ |
-| **Total: 3** | **2,0 %** | **8160** | **161** | **7999** | **0/3 ✅** |
+| Casje | SQLite | 160 | 103 | 57 | ⏳ |
+| Mobil | SQLite | 4000 | 122 | 3878 | ⏳ |
+| Ho365 | SQLite | 4000 | 57 | 3943 | ⏳ |
+| **Total: 3** | **3,5 %** | **8160** | **282** | **7878** | **0/3 ✅** |
