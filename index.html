@@ -1,199 +1,160 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="tmava">
+<html lang="cs" data-theme="modra">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Status dashboard</title>
 <style>
   /* ===== BAREVNÉ VARIANTY =====
-     --s1..--s7 = barvy koláče "Zbývá podle aplikace" (ověřené i pro barvoslepé), --s8 = "Ostatní" */
-  :root, [data-theme="klasik"] {
-    --page: #f4f5f7; --surface: #ffffff; --border: #e4e6ea; --grid: #eef0f2;
-    --ink: #191919; --ink-2: #666666; --ink-3: #8a8f98; --title: var(--ink);
-    --done: #257de0; --track: #e3e6ea;
-    --good: #0aac23; --good-bg: #e6f6e9; --good-ink: #006c10; --warn-bg: #fff4dc; --warn-ink: #8a5a00;
-    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06); --glow: none;
-    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#9aa0a8;
+     --c1..--c4 = barvy souborů (oblouk, křivka i sloupce daného souboru) */
+  :root, [data-theme="modra"] {
+    --page: radial-gradient(90% 80% at 55% 60%, #0a63ff 0%, #0a3bb8 38%, #0a1a5c 72%, #070d33 100%);
+    --shell: radial-gradient(60% 55% at 62% 52%, rgba(0,102,255,.55), transparent 75%), linear-gradient(160deg, #060b28, #08123f);
+    --panel: linear-gradient(135deg, #0a1238 0%, #0a1c58 100%); --inset: #070e2f; --line: #1d2f70; --track: #1c2c66;
+    --ink: #ffffff; --ink-2: #a6b6e2;
+    --a1: #0075ff; --a2: #21d4fd; --glow: rgba(33,140,255,.55); --icon: #ffffff;
+    --c1: #2f9dff; --c2: #2ce6c1; --c3: #b18cff; --c4: #ffc24d; --ok: #2fe08f; --run: #ffc24d; --error: #ff9d9d;
   }
-  @media (prefers-color-scheme: dark) {
-    [data-theme="klasik"] {
-      --page: #0b0b0b; --surface: #191919; --border: #2a2a2a; --grid: #262626;
-      --ink: #efefef; --ink-2: #9c9c9c; --ink-3: #7a7a7a;
-      --done: #338ced; --track: #333638;
-      --good-bg: #12301a; --good-ink: #53c556; --warn-bg: #33270b; --warn-ink: #f2c25a; --shadow: none;
-      --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#6b6f75;
-    }
+  [data-theme="fialova"] {
+    --page: linear-gradient(35deg, #6a6bff 0%, #8d4fdc 45%, #c944a6 100%);
+    --shell: linear-gradient(160deg, #1d1a42, #181539);
+    --panel: linear-gradient(135deg, #272350 0%, #211d48 100%); --inset: #1a173d; --line: #393467; --track: #3a3568;
+    --ink: #ffffff; --ink-2: #b4aedb;
+    --a1: #ff3fb4; --a2: #a04dff; --glow: rgba(255,63,180,.5); --icon: #ffffff;
+    --c1: #ff4fbb; --c2: #29c5f0; --c3: #ffb03a; --c4: #9f8cff; --ok: #3fe0b0; --run: #ffb03a; --error: #ff9fae;
   }
-  [data-theme="tmava"] {
-    --page: #0d1117; --surface: #161b22; --border: #2a313c; --grid: #1f252e;
-    --ink: #e6edf3; --ink-2: #8d96a0; --ink-3: #6e7681; --title: var(--ink);
-    --done: #338ced; --track: #2a313c;
-    --good: #0aac23; --good-bg: #12301a; --good-ink: #53c556; --warn-bg: #33270b; --warn-ink: #f2c25a;
-    --shadow: none; --glow: none;
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#5c636c;
-  }
-  [data-theme="cerna-cervena"] {
-    --page: #050505; --surface: #141414; --border: #2a2a2a; --grid: #1e1e1e;
-    --ink: #f2f2f2; --ink-2: #9a9a9a; --ink-3: #6f6f6f; --title: #ff5a5f;
-    --done: #e5383b; --track: #2b2b2b;
-    --good: #0aac23; --good-bg: #2a1213; --good-ink: #ff7b7e; --warn-bg: #2b2b2b; --warn-ink: #d9d9d9;
-    --shadow: none; --glow: 0 0 18px rgba(229,56,59,.35);
-    --s1:#eb6263; --s2:#338ced; --s3:#d28e05; --s4:#00a888; --s5:#9887ef; --s6:#e24d8b; --s7:#0aac23; --s8:#5a5a5a;
-  }
-  /* ----- Grafit: neutrální tmavě šedá, fialový akcent (styl moderních boardů) ----- */
-  [data-theme="grafit"] {
-    --page: #0f1012; --surface: #17181b; --border: #26282d; --grid: #1e2024;
-    --ink: #ececef; --ink-2: #9b9da6; --ink-3: #70737c; --title: var(--ink);
-    --done: #9887ef; --track: #2a2c32;
-    --good: #0aac23; --good-bg: #12301a; --good-ink: #53c556; --warn-bg: #33270b; --warn-ink: #f2c25a;
-    --shadow: none; --glow: none;
-    --s1:#9887ef; --s2:#e76624; --s3:#338ced; --s4:#00a888; --s5:#d28e05; --s6:#e24d8b; --s7:#0aac23; --s8:#5d6068;
-  }
-  /* ----- Oceán: temně modrá navy, tyrkysový akcent ----- */
-  [data-theme="ocean"] {
-    --page: #0a111d; --surface: #111b2b; --border: #1f2d44; --grid: #172337;
-    --ink: #e8eff8; --ink-2: #8fa2bc; --ink-3: #637794; --title: var(--ink);
-    --done: #00a888; --track: #1f2d44;
-    --good: #0aac23; --good-bg: #0f2a22; --good-ink: #4fd6a0; --warn-bg: #2e2810; --warn-ink: #f2c25a;
-    --shadow: none; --glow: none;
-    --s1:#00a888; --s2:#e76624; --s3:#338ced; --s4:#d28e05; --s5:#9887ef; --s6:#e24d8b; --s7:#0aac23; --s8:#56677f;
-  }
-  /* ----- Karbon: téměř čistá černá, oranžový akcent, jemná záře ----- */
-  [data-theme="karbon"] {
-    --page: #070707; --surface: #121212; --border: #232323; --grid: #1a1a1a;
-    --ink: #f4f4f4; --ink-2: #9a9a9a; --ink-3: #6c6c6c; --title: #ffffff;
-    --done: #e76624; --track: #2a2a2a;
-    --good: #0aac23; --good-bg: #12301a; --good-ink: #53c556; --warn-bg: #2b2b2b; --warn-ink: #d9d9d9;
-    --shadow: none; --glow: 0 0 16px rgba(231,102,36,.30);
-    --s1:#e76624; --s2:#338ced; --s3:#00a888; --s4:#9887ef; --s5:#d28e05; --s6:#e24d8b; --s7:#0aac23; --s8:#575757;
-  }
-  /* ----- Břidlice: světlá, chladná šedomodrá, indigo akcent ----- */
-  [data-theme="bridlice"] {
-    --page: #eef1f6; --surface: #ffffff; --border: #dfe4ec; --grid: #f1f4f8;
-    --ink: #151a26; --ink-2: #5d6779; --ink-3: #8b94a5; --title: var(--ink);
-    --done: #6a4ce2; --track: #e3e8f0;
-    --good: #0aac23; --good-bg: #e6f6e9; --good-ink: #006c10; --warn-bg: #fff4dc; --warn-ink: #8a5a00;
-    --shadow: 0 1px 2px rgba(21,26,38,.05), 0 2px 6px rgba(21,26,38,.05); --glow: none;
-    --s1:#6a4ce2; --s2:#f47230; --s3:#257de0; --s4:#00b894; --s5:#f2a600; --s6:#ee7fac; --s7:#008a17; --s8:#9aa3b2;
-  }
-  /* ----- Papír: minimalistická světlá, černé ukazatele ----- */
-  [data-theme="papir"] {
-    --page: #faf9f7; --surface: #ffffff; --border: #e8e6e1; --grid: #f4f3f0;
-    --ink: #1a1918; --ink-2: #6b6964; --ink-3: #98958e; --title: var(--ink);
-    --done: #1a1918; --track: #ebe9e4;
-    --good: #0aac23; --good-bg: #e6f6e9; --good-ink: #006c10; --warn-bg: #fff4dc; --warn-ink: #8a5a00;
-    --shadow: 0 1px 2px rgba(26,25,24,.04); --glow: none;
-    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#a8a59d;
-  }
+
   * { box-sizing: border-box; }
-  body { margin: 0; transition: background .2s; font: 14px/1.45 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--page); color: var(--ink); }
-  .wrap { max-width: 1500px; margin: 0 auto; padding: 0 28px 40px; }
+  html { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; padding: 20px; background: var(--page) fixed; color: var(--ink); font: 14px/20px "Segoe UI Variable Text", "Segoe UI", -apple-system, Roboto, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  h1, h2, p { margin: 0; }
+  button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--a2); outline-offset: 2px; }
+  .shell { min-height: calc(100vh - 40px); max-width: 1800px; margin: 0 auto; padding: 20px 24px 24px; border-radius: 22px; background: var(--shell); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .panel { background: var(--panel); border-radius: 16px; padding: 18px 20px; min-width: 0; }
+  .soft { color: var(--ink-2); font-size: 13px; }
+  h2 { font-size: 16px; font-weight: 600; }
 
-  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 0 18px; }
-  header h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; color: var(--title); }
-  select { font: inherit; font-size: 13px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; }
-  header .sub { color: var(--ink-2); font-size: 13px; display: flex; align-items: center; gap: 10px; }
-  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(10,172,35,.5); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(10,172,35,0); } 100% { box-shadow: 0 0 0 0 rgba(10,172,35,0); } }
-  button { font: inherit; font-size: 13px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; box-shadow: var(--shadow); }
-  button:hover { border-color: var(--ink-3); }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; margin-bottom: 18px; }
+  h1 { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .ctl { height: 34px; padding: 0 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .ctl:hover { border-color: var(--a2); }
+  .ctl option { background: #14183c; }
 
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+  /* Horní dlaždice */
+  #summary { display: grid; gap: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+  .tile b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; white-space: nowrap; }
+  .tile small { font-size: 14px; line-height: 1; font-weight: 400; color: var(--ink-2); }
+  .ico { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 4px 18px var(--glow); }
+  .ico svg { width: 22px; height: 22px; fill: none; stroke: var(--icon); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* KPI strip */
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px; }
-  .kpi { padding: 16px 18px; display: flex; align-items: center; gap: 14px; }
-  .kpi .label { color: var(--ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-  .kpi .value { font-size: 26px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .kpi .value small { font-size: 14px; color: var(--ink-2); font-weight: 500; }
+  /* Oblouk, vývoj, sloupce */
+  .mid { display: grid; grid-template-columns: 280px minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+  .mid .panel { height: 296px; display: flex; flex-direction: column; }
+  .arc { position: relative; }
+  .arc svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .arc circle { fill: none; stroke-linecap: round; }
+  .arc div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .main-arc { width: 214px; height: 214px; margin: 14px auto 0; }
+  .main-arc b { font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: -.02em; }
+  .main-arc circle + circle { filter: drop-shadow(0 0 7px var(--glow)); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; color: var(--ink-2); }
+  .keys span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--c); }
 
-  /* File section: charts left, table right */
-  .file { margin-bottom: 22px; overflow: hidden; }
-  .file-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 22px; border-bottom: 1px solid var(--border); }
-  .file-head h2 { margin: 0; font-size: 18px; color: var(--title); }
-  .file-head .meta { color: var(--ink-2); font-size: 12.5px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-  .pill.yes { background: var(--good-bg); color: var(--good-ink); }
-  .pill.no { background: var(--warn-bg); color: var(--warn-ink); }
-  .file-body { display: grid; grid-template-columns: 330px 1fr; align-items: start; }
-  .charts { padding: 20px 22px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 22px; }
-  .chart-title { font-size: 12px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
-  .chart-row { display: flex; align-items: center; gap: 18px; }
-  .legend { font-size: 13px; display: grid; gap: 4px; min-width: 0; }
-  .legend div { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-  .legend .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-  .legend .v { color: var(--ink-2); margin-left: auto; padding-left: 10px; font-variant-numeric: tabular-nums; }
-  .table-wrap { padding: 8px 8px 8px 0; overflow-x: auto; }
+  .plot { position: relative; flex: 1; min-height: 0; margin: 16px 0 0 44px; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: calc(100% - 24px); overflow: visible; }
+  .plot polyline { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
+  .plot .grid { stroke: var(--line); stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
+  .plot i { position: absolute; font-style: normal; font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; }
+  .plot i.y { right: calc(100% + 10px); transform: translateY(-50%); }
+  .plot i.x { bottom: 0; transform: translateX(-50%); }
+  .plot i.x:first-of-type { transform: none; } .plot i.x.last { transform: translateX(-100%); }
+  .empty { flex: 1; display: grid; place-content: center; text-align: center; color: var(--ink-2); }
 
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-  td { padding: 8px 14px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
-  tbody tr:hover td { background: var(--grid); }
-  th.sort { cursor: pointer; user-select: none; white-space: nowrap; }
-  th.sort:hover { color: var(--ink); }
-  th.sort::after { content: "↕"; margin-left: 5px; opacity: .3; font-size: 11px; }
-  th.sort.asc::after { content: "↑"; opacity: 1; color: var(--done); }
-  th.sort.desc::after { content: "↓"; opacity: 1; color: var(--done); }
-  .num { text-align: right; }
-  td.app { font-weight: 600; }
-  tr.complete td { color: var(--ink-2); }
-  tr.complete td.app { color: var(--ink); }
-  tfoot td { font-weight: 700; border-bottom: 0; border-top: 1px solid var(--border); padding-top: 11px; }
-  .prog { display: flex; align-items: center; gap: 10px; min-width: 150px; }
-  .bar { flex: 1; height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: var(--done); border-radius: 3px; box-shadow: var(--glow); }
-  .bar.full > span { background: var(--good); }
-  .prog .p { width: 44px; text-align: right; font-size: 12.5px; color: var(--ink-2); }
+  .cols { flex: 1; min-height: 0; display: flex; justify-content: space-evenly; gap: 8px; margin-top: 14px; padding: 12px 12px 10px; background: var(--inset); border-radius: 12px; }
+  .col { flex: 0 1 84px; min-width: 0; display: flex; flex-direction: column; text-align: center; font-size: 13px; }
+  .col > div { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  .col u { flex: 0 1 auto; width: 14px; min-height: 4px; border-radius: 7px; background: linear-gradient(var(--c), color-mix(in srgb, var(--c) 45%, transparent)); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent); }
+  .col b { font-weight: 600; line-height: 22px; flex: none; }
+  .col span { margin-top: 7px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .pie { position: relative; flex: none; }
-  .pie svg { display: block; overflow: visible; }
-  .pie path, .pie circle { transition: opacity .15s; cursor: default; }
-  .pie svg:hover path:not(:hover) { opacity: .55; }
-  .pie .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-  .pie .center b { font-size: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .pie .center small { color: var(--ink-2); font-size: 11.5px; }
+  /* Soubory */
+  #files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
+  .file { background: var(--panel); border-radius: 16px; padding: 16px 20px 10px; min-width: 0; }
+  .file-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .file-arc { flex: none; width: 58px; height: 58px; }
+  .file-arc b { font-size: 13px; font-weight: 600; }
+  .st { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; white-space: nowrap; }
+  .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .st.ok { color: var(--ok); } .st.run { color: var(--run); }
+  .file-head > .st { margin-left: auto; }
+  .error { color: var(--error); margin-bottom: 8px; }
 
-  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12.5px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .1s; z-index: 10; white-space: nowrap; }
-  .error { color: #d23b3c; padding: 20px 22px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 610px; table-layout: fixed; border-collapse: collapse; }
+  th { padding: 0 12px 0 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); }
+  th:nth-child(1) { width: 17%; } th:nth-child(2) { width: 11%; } th:nth-child(8) { width: 13%; }
+  th:nth-child(4), th:nth-child(5), th:nth-child(6), th:nth-child(7) { width: 10%; }
+  th button { position: relative; height: 32px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--ink-2); font-size: 13px; }
+  th button:hover, th[aria-sort] button { color: var(--ink); }
+  .arr { position: absolute; left: 100%; padding-left: 2px; }
+  td { height: 42px; padding: 0 12px 0 0; border-bottom: 1px solid var(--line); }
+  td.app { font-weight: 600; overflow-wrap: anywhere; }
+  td.dim { color: var(--ink-2); }
+  .num { text-align: right; white-space: nowrap; }
+  .prog > div { display: grid; grid-template-columns: 1fr 50px; gap: 8px; align-items: center; text-align: right; }
+  .bar { height: 6px; border-radius: 3px; background: var(--track); }
+  .bar span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--a1), var(--a2)); box-shadow: 0 0 10px var(--glow); }
+  .bar.full span { background: var(--ok); box-shadow: none; }
+  tfoot td { border-bottom: 0; font-weight: 600; white-space: nowrap; }
 
-  @media (max-width: 900px) {
-    .file-body { grid-template-columns: 1fr; }
-    .charts { border-right: 0; border-bottom: 1px solid var(--border); }
-    .table-wrap { padding: 8px; }
+  #tip { position: fixed; left: 0; top: 0; pointer-events: none; background: #fff; color: #14183c; font-size: 13px; padding: 5px 10px; border-radius: 8px; opacity: 0; z-index: 10; white-space: nowrap; }
+
+  @media (max-width: 1150px) { .mid { grid-template-columns: 280px minmax(0, 1fr); } .mid .panel:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 760px) {
+    body { padding: 0; } .shell { border-radius: 0; padding: 16px 12px; min-height: 100vh; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .tile { padding: 12px; } .tile .ico { display: none; }
+    .mid { grid-template-columns: minmax(0, 1fr); }
+    .file-head { flex-wrap: wrap; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
   <header>
     <h1>Status dashboard</h1>
-    <div class="sub"><span class="live"></span> Načteno <span id="loaded">–</span> Obnova každých <span id="every"></span> s
-      <select id="themeSel" title="Barevná varianta"></select>
-      <button onclick="loadAll()">↻ Obnovit</button></div>
+    <div class="tools">
+      <span class="soft">Načteno <span id="loaded">–</span>, obnova každých <span id="every"></span> s</span>
+      <select id="themeSel" class="ctl" aria-label="Barevná varianta"></select>
+      <button class="ctl" onclick="loadAll()">Obnovit</button>
+    </div>
   </header>
-  <section class="kpis" id="kpis"></section>
-  <div id="files"></div>
+  <section id="summary"></section>
+  <main id="files"></main>
 </div>
 <div id="tip"></div>
 
 <script>
 /* ======== NASTAVENÍ ======== */
-// Názvy .md souborů ve stejné složce jako tento index.html
+// Názvy .md souborů ve stejné složce jako tato stránka
 const FILES = [
   "Server_Status.md",
   "HyperV_Status.md"
 ];
 const REFRESH_SECONDS = 60;
-const MAX_SLICES = 7;   // víc aplikací se v koláči sloučí do "Ostatní"
+const MAX_SLICES = 7;       // víc aplikací se ve sloupcích "Zbývá podle aplikace" sloučí do "Ostatní"
+const HISTORY_HOURS = 12;   // jak dlouhou historii ukazuje "Vývoj v čase" (sbírá se jen při otevřené stránce)
 
-// Barevná varianta: "klasik", "tmava", "cerna-cervena", "grafit", "ocean", "karbon", "bridlice", "papir"
-const THEME = "tmava";
-// Zobrazit v hlavičce přepínač variant (volba se pamatuje v prohlížeči)? true / false
+// Barevná varianta: "modra", "fialova"
+const THEME = "modra";
+// Zobrazit přepínač variant (volba se pamatuje v prohlížeči)? true / false
 const SHOW_THEME_PICKER = true;
 /* =========================== */
 
-const SERIES = ["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)","var(--s6)","var(--s7)"];
-const OTHER = "var(--s8)";
 document.getElementById("every").textContent = REFRESH_SECONDS;
 
 const num = s => { const n = parseFloat(String(s ?? "").replace(/\*/g,"").replace(/\s/g,"").replace(",", ".")); return isNaN(n) ? 0 : n; };
@@ -203,6 +164,7 @@ const fmt = n => n.toLocaleString("cs-CZ");
 const pct = (d, r) => (d + r) ? d / (d + r) * 100 : 0;
 const fmtPct = p => p.toFixed(1).replace(".", ",") + " %";
 const isYes = s => /^(yes|ano|true)$/i.test(s || "");
+const sum = (list, key) => list.reduce((a, b) => a + b[key], 0);
 
 function parseMd(text) {
   const lines = text.split(/\r?\n/);
@@ -233,139 +195,167 @@ function parseMd(text) {
     remaining: num(r[res.col.remaining]),
     limit: res.col.limit >= 0 ? num(r[res.col.limit]) : num(r[res.col.done]) + num(r[res.col.remaining]),
   }));
-  res.done = res.apps.reduce((a, b) => a + b.done, 0);
-  res.remaining = res.apps.reduce((a, b) => a + b.remaining, 0);
+  res.done = sum(res.apps, "done");
+  res.remaining = sum(res.apps, "remaining");
   return res;
 }
 
-/* ---- SVG donut ---- */
-function donut(segments, size, hole, centerHtml = "") {
-  const total = segments.reduce((a, s) => a + s.value, 0);
-  const r = size / 2, ri = r * hole, gap = segments.filter(s => s.value > 0).length > 1 ? 0.012 : 0;
-  const pt = (rad, a) => [r + rad * Math.cos(a), r + rad * Math.sin(a)];
-  let a0 = -Math.PI / 2, out = "";
-  if (!total) out = `<circle cx="${r}" cy="${r}" r="${(r+ri)/2}" fill="none" stroke="var(--track)" stroke-width="${r-ri}"/>`;
-  for (const s of segments) {
-    if (s.value <= 0) continue;
-    const frac = s.value / total, tip = `${esc(s.label)}: <b>${fmt(s.value)}</b> (${fmtPct(frac * 100)})`;
-    if (frac > 0.9999) {
-      out += `<circle cx="${r}" cy="${r}" r="${(r+ri)/2}" fill="none" stroke="${s.color}" stroke-width="${r-ri}" data-tip="${esc(tip)}"/>`;
-      break;
-    }
-    const a1 = a0 + frac * 2 * Math.PI, s0 = a0 + gap, s1 = Math.max(s0 + 0.001, a1 - gap), large = (s1 - s0) > Math.PI ? 1 : 0;
-    const [x0,y0] = pt(r, s0), [x1,y1] = pt(r, s1), [x2,y2] = pt(ri, s1), [x3,y3] = pt(ri, s0);
-    out += `<path d="M${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1} L${x2},${y2} A${ri},${ri} 0 ${large} 0 ${x3},${y3} Z" fill="${s.color}" data-tip="${esc(tip)}"/>`;
-    a0 = a1;
+/* ---- barevné varianty ---- */
+const THEMES = { "modra": "Modrá", "fialova": "Fialová" };
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); }
+(function initTheme() {
+  const sel = document.getElementById("themeSel");
+  const t = [new URLSearchParams(location.search).get("theme"), SHOW_THEME_PICKER && store.get("theme-neon"), THEME].find(x => THEMES[x]) || "modra";
+  applyTheme(t);
+  if (!SHOW_THEME_PICKER) { sel.remove(); return; }
+  sel.innerHTML = Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${k === t ? "selected" : ""}>${v}</option>`).join("");
+  sel.onchange = () => { applyTheme(sel.value); store.set("theme-neon", sel.value); };
+})();
+
+/* ---- historie pro "Vývoj v čase": { soubor: [[čas, % hotovo], …] } ---- */
+let HISTORY = {}; try { HISTORY = JSON.parse(store.get("history-neon") || "{}") || {}; } catch {}
+function remember(results) {
+  const now = Date.now(), from = now - HISTORY_HOURS * 3600e3;
+  for (const r of results) {
+    const h = (HISTORY[r.name] || []).filter(x => x[0] >= from);
+    if (r.data) h.push([now, +pct(r.data.done, r.data.remaining).toFixed(2)]);
+    HISTORY[r.name] = h;
   }
-  return `<div class="pie" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}">${out}</svg><div class="center">${centerHtml}</div></div>`;
+  store.set("history-neon", JSON.stringify(HISTORY));
 }
 
-function legend(segs) {
-  return `<div class="legend">${segs.map(s => `<div><span class="sw" style="background:${s.color}"></span>${esc(s.label)}<span class="v">${fmt(s.value)}</span></div>`).join("")}</div>`;
+/* ---- vykreslení ---- */
+const fileColor = name => `var(--c${FILES.indexOf(name) % 4 + 1})`;
+const bar = (p, full) => `<div class="bar ${full ? "full" : ""}"><span style="width:${p}%"></span></div>`;
+const loadError = r => location.protocol === "file:"
+  ? "Stránka je otevřená přímo ze souboru (file://) a prohlížeč jí nedovolí číst .md soubory. Otevři ji přes webový server (http://…)."
+  : "Nepodařilo se načíst: " + esc(r.error);
+
+// Oblouk 270° s mezerou dole
+let arcId = 0;
+function arc(cls, p, width, from, to, center) {
+  const r = 50 - width / 2, len = 2 * Math.PI * r, span = len * .75, id = "g" + arcId++;
+  const ring = (stroke, l) => `<circle cx="50" cy="50" r="${r}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${l} ${len}" transform="rotate(135 50 50)"/>`;
+  return `<div class="arc ${cls}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>
+    ${ring("var(--track)", span)}${p > 0 ? ring(`url(#${id})`, span * p / 100) : ""}</svg><div>${center}</div></div>`;
 }
 
-// Zbývající práce podle aplikace: největší první, zbytek -> "Ostatní"
-function remainingSegs(apps) {
-  const rest = apps.filter(a => a.remaining > 0).sort((a, b) => b.remaining - a.remaining);
-  const top = rest.slice(0, MAX_SLICES).map((a, i) => ({ label: a.name, value: a.remaining, color: SERIES[i] }));
-  const other = rest.slice(MAX_SLICES).reduce((s, a) => s + a.remaining, 0);
-  if (other) top.push({ label: `Ostatní (${rest.length - MAX_SLICES})`, value: other, color: OTHER });
-  return top;
+const ICONS = {
+  done: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,
+  left: `<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`,
+  apps: `<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>`,
+  files: `<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12.5h5M10 16h5"/>`,
+};
+const tile = (label, value, icon) => `<div class="panel tile"><div><span class="soft">${label}</span><b>${value}</b></div><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg></div></div>`;
+
+function keys(results) {
+  return `<div class="keys">${results.filter(r => r.data).map(r => `<span style="--c:${fileColor(r.name)}">${esc(r.data.title || r.name)}</span>`).join("")}</div>`;
 }
+
+function trend(results) {
+  const series = results.map(r => ({ name: r.name, title: r.data?.title || r.name, pts: HISTORY[r.name] || [] })).filter(s => s.pts.length > 1);
+  if (!series.length) return `<div class="empty"><p>Historie se začíná sbírat.<br>Křivka se objeví po další obnově.</p></div>`;
+  const all = series.flatMap(s => s.pts), t0 = Math.min(...all.map(p => p[0])), t1 = Math.max(...all.map(p => p[0]));
+  let lo = Math.floor(Math.min(...all.map(p => p[1])) / 5) * 5, hi = Math.ceil(Math.max(...all.map(p => p[1])) / 5) * 5;
+  if (hi - lo < 5) hi >= 100 ? lo = hi - 5 : hi = lo + 5;
+  const X = t => (t - t0) / (t1 - t0 || 1) * 100, Y = v => 100 - (v - lo) / (hi - lo) * 100;
+  const steps = [0, .25, .5, .75, 1], time = (t, o) => new Date(t).toLocaleTimeString("cs-CZ", o);
+  const hm = t1 - t0 < 600e3 ? {} : { hour: "2-digit", minute: "2-digit" };
+  const grid = steps.map(f => `<line class="grid" x1="0" x2="100" y1="${f * 100}" y2="${f * 100}"/>`).join("");
+  const lines = series.map((s, i) => {
+    const pts = s.pts.map(p => `${X(p[0]).toFixed(2)},${Y(p[1]).toFixed(2)}`).join(" "), c = fileColor(s.name);
+    return `<defs><linearGradient id="t${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="${X(s.pts[0][0])},100 ${pts} ${X(s.pts.at(-1)[0])},100" fill="url(#t${i})"/><polyline points="${pts}" stroke="${c}"/>`;
+  }).join("");
+  // neviditelné svislé pásy pro popisky pod myší
+  const bands = 60, hits = Array.from({ length: bands }, (_, i) => {
+    const t = t0 + (t1 - t0) * (i + .5) / bands;
+    const near = series.map(s => [s, s.pts.reduce((a, b) => Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a)]);
+    const text = time(near[0][1][0], {}) + near.map(([s, p]) => `<br>${esc(s.title)}: <b>${fmtPct(p[1])}</b>`).join("");
+    return `<rect x="${i * 100 / bands}" y="0" width="${100 / bands}" height="100" fill="transparent" data-tip="${esc(text)}"/>`;
+  }).join("");
+  return `<div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Vývoj procenta hotové práce v čase">${grid}${lines}${hits}</svg>
+    ${[0, .5, 1].map((f, i) => `<i class="x ${i === 2 ? "last" : ""}" style="left:${f * 100}%">${time(t0 + (t1 - t0) * f, hm)}</i>`).join("")}
+    ${steps.map(f => `<i class="y" style="top:calc((100% - 24px) * ${f})">${fmt(Math.round((hi - (hi - lo) * f) * 10) / 10)} %</i>`).join("")}</div>`;
+}
+
+// Zbývá podle aplikace: největší první, zbytek -> "Ostatní"
+function remainingCols(results) {
+  const ok = results.filter(r => r.data), total = sum(ok.map(r => r.data), "remaining");
+  const rest = ok.flatMap(r => r.data.apps.filter(a => a.remaining > 0).map(a => ({ label: a.name, file: r.data.title || r.name, value: a.remaining, color: fileColor(r.name) }))).sort((a, b) => b.value - a.value);
+  if (!ok.length) return `<div class="empty"><p>Žádná data</p></div>`;
+  if (!rest.length) return `<div class="empty"><p class="st ok">Vše dokončeno</p></div>`;
+  const cols = rest.slice(0, MAX_SLICES), other = sum(rest.slice(MAX_SLICES), "value");
+  if (other) cols.push({ label: `Ostatní (${rest.length - MAX_SLICES})`, file: "", value: other, color: "var(--ink-2)" });
+  const max = Math.max(...cols.map(c => c.value));
+  return `<div class="cols">${cols.map(c => {
+    const tip = `${esc(c.label)}${c.file ? ` (${esc(c.file)})` : ""}: zbývá <b>${fmt(c.value)}</b>, ${fmtPct(c.value / total * 100)}`;
+    return `<div class="col" style="--c:${c.color}" data-tip="${esc(tip)}"><div><b>${fmt(c.value)}</b><u style="height:${c.value / max * 100}%"></u></div><span>${esc(c.label)}</span></div>`;
+  }).join("")}</div>`;
+}
+
+function renderSummary(results) {
+  const data = results.filter(r => r.data).map(r => r.data);
+  const done = sum(data, "done"), rem = sum(data, "remaining"), apps = data.flatMap(d => d.apps), p = pct(done, rem);
+  return `<div class="tiles">
+      ${tile("Hotovo", `${fmt(done)} <small>/ ${fmt(done + rem)}</small>`, "done")}
+      ${tile("Zbývá", fmt(rem), "left")}
+      ${tile("Dokončené aplikace", `${apps.filter(a => a.remaining === 0).length} <small>/ ${apps.length}</small>`, "apps")}
+      ${tile("Dokončené soubory", `${data.filter(d => isYes(d.finished)).length} <small>/ ${results.length}</small>`, "files")}
+    </div>
+    <div class="mid">
+      <div class="panel"><h2>Celkem hotovo</h2>${arc("main-arc", p, 8, "var(--a1)", "var(--a2)", `<b>${fmtPct(p)}</b><span class="soft">zbývá ${fmt(rem)}</span>`)}</div>
+      <div class="panel"><div class="head"><h2>Vývoj v čase</h2>${keys(results)}</div>${trend(results)}</div>
+      <div class="panel"><div class="head"><h2>Zbývá podle aplikace</h2>${keys(results)}</div>${remainingCols(results)}</div>
+    </div>`;
+}
+
+// Stav z .md: ikony se převedou na text, cokoli jiného se ukáže beze změny
+function state(s) {
+  if (/^✅\uFE0F?$/.test(s)) return `<span class="st ok">Hotovo</span>`;
+  if (/^[⏳⌛]\uFE0F?$/.test(s)) return `<span class="st run">Běží</span>`;
+  return esc(s.replace(/✅\uFE0F?/, "hotovo"));
+}
+
+const COLS = [["app","Aplikace"],["source","Zdroj"],["progress","Průběh"],["done","Hotovo","num"],["remaining","Zbývá","num"],["share","Podíl","num"],["limit","Limit","num"],["state","Stav"]];
 
 function renderFile(name, d) {
-  const p = pct(d.done, d.remaining);
-  const rem = remainingSegs(d.apps);
-  const finishedApps = d.apps.filter(a => a.remaining === 0).length;
-
+  const p = pct(d.done, d.remaining), finished = isYes(d.finished), c = fileColor(name);
   const rows = sortedApps(name, d.apps).map(a => {
     const ap = pct(a.done, a.remaining), full = a.remaining === 0;
-    return `<tr class="${full ? "complete" : ""}">
-      <td class="app">${esc(a.name)}</td><td>${esc(a.source)}</td>
-      <td class="num">${fmt(a.limit)}</td><td class="num">${fmt(a.done)}</td><td class="num">${fmt(a.remaining)}</td>
-      <td>${esc(a.state)}</td>
-      <td><div class="prog"><div class="bar ${full ? "full" : ""}"><span style="width:${ap}%"></span></div><span class="p">${Math.floor(ap)} %</span></div></td></tr>`;
+    return `<tr>
+      <td class="app">${esc(a.name)}</td><td class="dim">${esc(a.source)}</td>
+      <td class="prog"><div>${bar(ap, full)}<span>${Math.floor(ap)} %</span></div></td>
+      <td class="num">${fmt(a.done)}</td><td class="num">${fmt(a.remaining)}</td>
+      <td class="num dim">${full ? "–" : fmtPct(a.remaining / d.remaining * 100)}</td>
+      <td class="num">${fmt(a.limit)}</td><td>${state(a.state)}</td></tr>`;
   }).join("");
   const t = d.total ? d.total.map(clean) : null;
-  const foot = `<tr><td>${t ? esc(t[d.col.app]) : "Total"}</td><td></td>
-      <td class="num">${fmt(d.apps.reduce((s, a) => s + a.limit, 0))}</td><td class="num">${fmt(d.done)}</td><td class="num">${fmt(d.remaining)}</td>
-      <td>${t && d.col.state >= 0 ? esc(t[d.col.state]) : ""}</td>
-      <td><div class="prog"><div class="bar"><span style="width:${p}%"></span></div><span class="p">${fmtPct(p)}</span></div></td></tr>`;
-
-  return `<section class="card file">
+  const foot = `<tr>
+      <td>${t ? esc(t[d.col.app].replace(/^total/i, "Celkem")) : "Celkem"}</td><td></td>
+      <td class="prog"><div>${bar(p, d.apps.length && !d.remaining)}<span>${fmtPct(p)}</span></div></td>
+      <td class="num">${fmt(d.done)}</td><td class="num">${fmt(d.remaining)}</td><td></td>
+      <td class="num">${fmt(sum(d.apps, "limit"))}</td><td>${t && d.col.state >= 0 ? state(t[d.col.state]) : ""}</td></tr>`;
+  return `<section class="file">
     <div class="file-head">
-      <h2>${esc(d.title || name)}</h2>
-      <div class="meta">
-        <span>Aktualizováno ${esc(d.updated || "?")}</span>
-        <span class="pill ${isYes(d.finished) ? "yes" : "no"}">${isYes(d.finished) ? "✓ Hotovo" : "⏳ Běží"}</span>
-        <span>${finishedApps}/${d.apps.length} aplikací dokončeno</span>
-      </div>
+      ${arc("file-arc", p, 9, c, c, `<b>${Math.floor(p)} %</b>`)}
+      <div><h2>${esc(d.title || name)}</h2><p class="soft">${d.apps.filter(a => a.remaining === 0).length}/${d.apps.length} aplikací dokončeno, aktualizováno ${esc(d.updated || "?")}</p></div>
+      <span class="st ${finished ? "ok" : "run"}">${finished ? "Hotovo" : "Běží"}</span>
     </div>
-    <div class="file-body">
-      <div class="charts">
-        <div>
-          <div class="chart-title">Průběh</div>
-          <div class="chart-row">
-            ${donut([{ label: "Hotovo", value: d.done, color: "var(--done)" }, { label: "Zbývá", value: d.remaining, color: "var(--track)" }], 150, 0.72,
-              `<b>${fmtPct(p)}</b><small>${fmt(d.done)} / ${fmt(d.done + d.remaining)}</small>`)}
-            ${legend([{ label: "Hotovo", value: d.done, color: "var(--done)" }, { label: "Zbývá", value: d.remaining, color: "var(--track)" }])}
-          </div>
-        </div>
-        <div>
-          <div class="chart-title">Zbývá podle aplikace</div>
-          ${rem.length ? `<div class="chart-row">${donut(rem, 120, 0.58, `<b style="font-size:17px">${fmt(d.remaining)}</b><small>zbývá</small>`)}${legend(rem)}</div>`
-                       : `<div style="color:var(--good-ink);font-weight:600">✓ Vše dokončeno</div>`}
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>${th(name,"app","App")}${th(name,"source","Source")}${th(name,"limit","Limit","num")}${th(name,"done","Done","num")}${th(name,"remaining","Remaining","num")}${th(name,"state","State")}${th(name,"progress","Progress")}</tr></thead>
-          <tbody>${rows}</tbody>
-          <tfoot>${foot}</tfoot>
-        </table>
-      </div>
-    </div>
+    <div class="scroll"><table>
+      <thead><tr>${COLS.map(c => th(name, ...c)).join("")}</tr></thead>
+      <tbody>${rows}</tbody><tfoot>${foot}</tfoot>
+    </table></div>
   </section>`;
 }
 
-function renderKpis(results) {
-  const ok = results.filter(r => r.data);
-  const done = ok.reduce((a, r) => a + r.data.done, 0);
-  const rem = ok.reduce((a, r) => a + r.data.remaining, 0);
-  const apps = ok.flatMap(r => r.data.apps);
-  const p = pct(done, rem);
-  return `
-    <div class="card kpi">
-      ${donut([{ label: "Hotovo", value: done, color: "var(--done)" }, { label: "Zbývá", value: rem, color: "var(--track)" }], 58, 0.68, "")}
-      <div><div class="label">Celkem hotovo</div><div class="value">${fmtPct(p)}</div></div>
-    </div>
-    <div class="card kpi"><div><div class="label">Hotovo</div><div class="value">${fmt(done)} <small>/ ${fmt(done + rem)}</small></div></div></div>
-    <div class="card kpi"><div><div class="label">Zbývá</div><div class="value">${fmt(rem)}</div></div></div>
-    <div class="card kpi"><div><div class="label">Dokončené aplikace</div><div class="value">${apps.filter(a => a.remaining === 0).length} <small>/ ${apps.length}</small></div></div></div>
-    <div class="card kpi"><div><div class="label">Dokončené soubory</div><div class="value">${ok.filter(r => isYes(r.data.finished)).length} <small>/ ${results.length}</small></div></div></div>`;
-}
-
-/* ---- barevné varianty ---- */
-const THEMES = { "klasik": "Klasik", "tmava": "Tmavá", "cerna-cervena": "Černá & červená", "grafit": "Grafit", "ocean": "Oceán", "karbon": "Karbon", "bridlice": "Břidlice", "papir": "Papír" };
-const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
-function applyTheme(t) { document.documentElement.setAttribute("data-theme", THEMES[t] ? t : "klasik"); }
-(function initTheme() {
-  const sel = document.getElementById("themeSel");
-  const urlT = new URLSearchParams(location.search).get("theme");
-  let t = urlT || (SHOW_THEME_PICKER && store.get("theme")) || THEME;
-  if (!THEMES[t]) t = THEMES[THEME] ? THEME : "klasik";
-  applyTheme(t);
-  if (!SHOW_THEME_PICKER) { sel.remove(); return; }
-  sel.innerHTML = Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${k === t ? "selected" : ""}>🎨 ${v}</option>`).join("");
-  sel.onchange = () => { applyTheme(sel.value); store.set("theme", sel.value); };
-})();
-
-/* ---- řazení tabulek ---- */
+/* ---- řazení ---- */
 let LAST = [];
-let SORT = {}; try { SORT = JSON.parse(store.get("sort") || "{}"); } catch {}
+let SORT = {}; try { SORT = JSON.parse(store.get("sort") || "{}") || {}; } catch {}
 const SORT_KEYS = {
   app: a => a.name.toLowerCase(), source: a => a.source.toLowerCase(), limit: a => a.limit, done: a => a.done,
-  remaining: a => a.remaining, state: a => a.state, progress: a => pct(a.done, a.remaining),
+  remaining: a => a.remaining, share: a => a.remaining, state: a => a.state, progress: a => pct(a.done, a.remaining),
 };
 function sortedApps(file, apps) {
   const s = SORT[file]; if (!s || !SORT_KEYS[s.key]) return apps;
@@ -374,24 +364,25 @@ function sortedApps(file, apps) {
 }
 function th(file, key, label, cls = "") {
   const s = SORT[file], dir = s && s.key === key ? s.dir : "";
-  return `<th class="sort ${cls} ${dir}" data-file="${esc(file)}" data-key="${key}">${label}</th>`;
+  return `<th class="${cls}" ${dir ? `aria-sort="${dir === "asc" ? "ascending" : "descending"}"` : ""}><button data-file="${esc(file)}" data-key="${key}">${label}<span class="arr">${dir === "asc" ? "↑" : dir === "desc" ? "↓" : ""}</span></button></th>`;
 }
 document.addEventListener("click", e => {
-  const h = e.target.closest("th.sort"); if (!h) return;
-  const file = h.dataset.file, key = h.dataset.key, cur = SORT[file];
-  // klikání: vzestupně → sestupně → původní pořadí (texty začínají A→Z, čísla od největšího)
+  const h = e.target.closest("th button"); if (!h) return;
+  const { file, key } = h.dataset, cur = SORT[file];
+  // klikání: první směr → opačný → původní pořadí (texty začínají A→Z, čísla od největšího)
   const first = ["app", "source", "state"].includes(key) ? "asc" : "desc", second = first === "asc" ? "desc" : "asc";
   if (!cur || cur.key !== key) SORT[file] = { key, dir: first };
   else if (cur.dir === first) SORT[file] = { key, dir: second };
   else delete SORT[file];
   store.set("sort", JSON.stringify(SORT));
   render(LAST);
+  [...document.querySelectorAll("th button")].find(b => b.dataset.file === file && b.dataset.key === key)?.focus();
 });
 
 function render(results) {
-  document.getElementById("kpis").innerHTML = renderKpis(results);
+  document.getElementById("summary").innerHTML = renderSummary(results);
   document.getElementById("files").innerHTML = results.map(r => r.data ? renderFile(r.name, r.data)
-    : `<section class="card file"><div class="file-head"><h2>${esc(r.name)}</h2></div><p class="error">Nepodařilo se načíst: ${esc(r.error)}</p></section>`).join("");
+    : `<section class="file"><div class="file-head"><h2>${esc(r.name)}</h2></div><p class="error">${loadError(r)}</p></section>`).join("");
 }
 
 async function loadAll() {
@@ -403,18 +394,19 @@ async function loadAll() {
     } catch (e) { return { name, error: e.message }; }
   }));
   LAST = results;
+  remember(results);
   render(results);
   document.getElementById("loaded").textContent = new Date().toLocaleTimeString("cs-CZ");
 }
 
-/* tooltip pro grafy */
+/* tooltip */
 const tip = document.getElementById("tip");
 document.addEventListener("mousemove", e => {
   const el = e.target.closest("[data-tip]");
   if (!el) { tip.style.opacity = 0; return; }
   tip.innerHTML = el.getAttribute("data-tip");
-  tip.style.left = (e.clientX + 14) + "px";
-  tip.style.top = (e.clientY + 14) + "px";
+  tip.style.left = Math.max(0, Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
   tip.style.opacity = 1;
 });
 
