@@ -1,11 +1,11 @@
 # Status - HyperV
 
-Updated: 2026-12-27 19:24:24  
+Updated: 2026-12-27 20:10:05  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| M | SQLite | 475 | 375 | 100 | ⏳ |
-| Anker | SQLite | 720 | 330 | 390 | ⏳ |
-| Bydle | SQLite | 300 | 114 | 186 | ⏳ |
-| **Total: 3** | **54,8 %** | **1495** | **819** | **676** | **0/3 ✅** |
+| M | SQLite | 475 | 388 | 87 | ⏳ |
+| Anker | SQLite | 720 | 342 | 378 | ⏳ |
+| Bydle | SQLite | 300 | 130 | 170 | ⏳ |
+| **Total: 3** | **57,5 %** | **1495** | **860** | **635** | **0/3 ✅** |
