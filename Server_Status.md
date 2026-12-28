@@ -1,11 +1,11 @@
 # Status - Server
 
-Updated: 2026-12-28 23:55:53  
+Updated: 2026-12-29 00:19:22  
 All finished: no
 
 | App | Source | Limit | Done | Remaining | State |
 |---|---|---:|---:|---:|---|
-| Mobil | SQLite | 4000 | 883 | 3117 | ⏳ |
-| Ho365 | SQLite | 4000 | 418 | 3582 | ⏳ |
-| Snow | SQLite | 50 | 50 | 0 | ✅ |
-| **Total: 3** | **16,8 %** | **8050** | **1351** | **6699** | **1/3 ✅** |
+| Mobil | SQLite | 4000 | 20 | 3980 | ⏳ |
+| Ho365 | SQLite | 4000 | 12 | 3988 | ⏳ |
+| Snow | SQLite | 50 | 12 | 38 | ⏳ |
+| **Total: 3** | **0,5 %** | **8050** | **44** | **8006** | **0/3 ✅** |
