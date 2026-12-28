@@ -1,0 +1,5 @@
+App;Source;DailyLimit;Done;Remaining;OK
+Casje;SQLite;160;95;65;True
+Mobil;SQLite;4000;214;3786;True
+Ho365;SQLite;4000;107;3893;True
+Snow;SQLite;50;50;0;True
