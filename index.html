@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="modra">
+<html lang="cs" data-theme="fialova">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
     --page: radial-gradient(90% 80% at 55% 60%, #0a63ff 0%, #0a3bb8 38%, #0a1a5c 72%, #070d33 100%);
     --shell: radial-gradient(60% 55% at 62% 52%, rgba(0,102,255,.55), transparent 75%), linear-gradient(160deg, #060b28, #08123f);
     --panel: linear-gradient(135deg, #0a1238 0%, #0a1c58 100%); --inset: #070e2f; --line: #1d2f70; --track: #1c2c66;
-    --ink: #ffffff; --ink-2: #a6b6e2;
+    --ink: #ffffff; --ink-2: #a6b6e2; --opt: #0a1542;
     --a1: #0075ff; --a2: #21d4fd; --glow: rgba(33,140,255,.55); --icon: #ffffff;
     --c1: #2f9dff; --c2: #2ce6c1; --c3: #b18cff; --c4: #ffc24d; --ok: #2fe08f; --run: #ffc24d; --error: #ff9d9d;
   }
@@ -19,10 +19,36 @@
     --page: linear-gradient(35deg, #6a6bff 0%, #8d4fdc 45%, #c944a6 100%);
     --shell: linear-gradient(160deg, #1d1a42, #181539);
     --panel: linear-gradient(135deg, #272350 0%, #211d48 100%); --inset: #1a173d; --line: #393467; --track: #3a3568;
-    --ink: #ffffff; --ink-2: #b4aedb;
+    --ink: #ffffff; --ink-2: #b4aedb; --opt: #252150;
     --a1: #ff3fb4; --a2: #a04dff; --glow: rgba(255,63,180,.5); --icon: #ffffff;
     --c1: #ff4fbb; --c2: #29c5f0; --c3: #ffb03a; --c4: #9f8cff; --ok: #3fe0b0; --run: #ffb03a; --error: #ff9fae;
   }
+  [data-theme="zapad"] {
+    --page: linear-gradient(35deg, #ff7a3d 0%, #e0386b 50%, #6a2bb0 100%);
+    --shell: linear-gradient(160deg, #2a1030, #1c0b28);
+    --panel: linear-gradient(135deg, #3b1742 0%, #2d1238 100%); --inset: #210d2c; --line: #5a2a5c; --track: #532755;
+    --ink: #ffffff; --ink-2: #d9b0cd; --opt: #2d1238;
+    --a1: #ff5f6d; --a2: #ffb03a; --glow: rgba(255,120,80,.5); --icon: #ffffff;
+    --c1: #ff9a4d; --c2: #4fd8e8; --c3: #ff6fae; --c4: #ffe066; --ok: #4fe3a5; --run: #ffc24d; --error: #ffa3a3;
+  }
+  [data-theme="zare"] {
+    --page: linear-gradient(35deg, #0b9a80 0%, #1b5fa8 50%, #5b3cc4 100%);
+    --shell: linear-gradient(160deg, #06202b, #0a1730);
+    --panel: linear-gradient(135deg, #0d3342 0%, #0c2540 100%); --inset: #071b2a; --line: #1d4c60; --track: #1a4457;
+    --ink: #ffffff; --ink-2: #a3cdd4; --opt: #0c2540;
+    --a1: #00d69b; --a2: #4cc9ff; --glow: rgba(0,214,155,.45); --icon: #042019;
+    --c1: #3df0b4; --c2: #b08cff; --c3: #ffd35c; --c4: #4cc9ff; --ok: #3df0b4; --run: #ffd35c; --error: #ff9d9d;
+  }
+  /* AMOLED: pozadí i panely čistě černé, panely odděluje jen tenký rámeček */
+  [data-theme^="cerna-"] {
+    --page: #000; --shell: #000; --panel: #000; --inset: #000; --opt: #000;
+    --ink: #ffffff; --ink-2: #a3a3a3; --line: #2b2b2b; --track: #242424; --edge: #262626; --icon: #000000;
+    --ok: #3ddc84; --run: #ffc24d; --error: #ff8f8f;
+  }
+  [data-theme="cerna-oranzova"] { --a1: #ff6a00; --a2: #ffb000; --glow: rgba(255,122,0,.45); --c1: #ff8a1f; --c2: #35c8ff; --c3: #ffe14d; --c4: #c58bff; }
+  [data-theme="cerna-zelena"]   { --a1: #00d455; --a2: #9dff4a; --glow: rgba(0,230,90,.4); --c1: #39ff6a; --c2: #22d3ee; --c3: #e6ff4d; --c4: #b794ff; }
+  [data-theme="cerna-neon"]     { --a1: #ff2bd6; --a2: #00e5ff; --glow: rgba(0,229,255,.4); --c1: #00e5ff; --c2: #ff4fd8; --c3: #ffe600; --c4: #8f7bff; }
+  [data-theme="cerna-cervena"]  { --a1: #ff1f3d; --a2: #ff7a4a; --glow: rgba(255,40,70,.45); --c1: #ff4d5e; --c2: #4dc3ff; --c3: #ffc24d; --c4: #c9a0ff; }
 
   * { box-sizing: border-box; }
   html { color-scheme: dark; }
@@ -32,6 +58,7 @@
   :focus-visible { outline: 2px solid var(--a2); outline-offset: 2px; }
   .shell { min-height: calc(100vh - 40px); max-width: 1800px; margin: 0 auto; padding: 20px 24px 24px; border-radius: 22px; background: var(--shell); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
   .panel { background: var(--panel); border-radius: 16px; padding: 18px 20px; min-width: 0; }
+  .panel, .file { border: 1px solid var(--edge, transparent); }
   .soft { color: var(--ink-2); font-size: 13px; }
   h2 { font-size: 16px; font-weight: 600; }
 
@@ -40,11 +67,11 @@
   .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
   .ctl { height: 34px; padding: 0 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
   .ctl:hover { border-color: var(--a2); }
-  .ctl option { background: #14183c; }
+  .ctl option { background: var(--opt, #14183c); }
 
   /* Horní dlaždice */
   #summary { display: grid; gap: 16px; }
-  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
   .tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
   .tile b { display: block; font-size: 24px; line-height: 30px; font-weight: 600; white-space: nowrap; }
   .tile small { font-size: 14px; line-height: 1; font-weight: 400; color: var(--ink-2); }
@@ -67,12 +94,19 @@
 
   .plot { position: relative; flex: 1; min-height: 0; margin: 16px 0 0 44px; }
   .plot svg { position: absolute; inset: 0; width: 100%; height: calc(100% - 24px); overflow: visible; }
-  .plot polyline { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
   .plot .grid { stroke: var(--line); stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
   .plot i { position: absolute; font-style: normal; font-size: 12px; line-height: 16px; color: var(--ink-2); white-space: nowrap; }
   .plot i.y { right: calc(100% + 10px); transform: translateY(-50%); }
   .plot i.x { bottom: 0; transform: translateX(-50%); }
-  .plot i.x:first-of-type { transform: none; } .plot i.x.last { transform: translateX(-100%); }
+  .bars { position: absolute; inset: 0 0 24px; display: flex; }
+  .bars > div { flex: 1 1 0; min-width: 0; padding: 0 min(4px, .3vw); display: flex; flex-direction: column-reverse; gap: 2px; }
+  .bars > div:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .bars u { flex: 0 1 auto; min-height: 2px; border-radius: 3px; background: var(--c); }
+  .spark u.part { opacity: .5; }
+  .bars u.est { background: repeating-linear-gradient(135deg, var(--c) 0 2px, transparent 2px 5px); opacity: .6; }
+  .spark { display: flex; height: 26px; border-bottom: 1px solid var(--track); }
+  .spark div { flex: 1 1 0; min-width: 0; padding-right: 1px; display: flex; align-items: flex-end; }
+  .spark u { width: 100%; min-height: 2px; border-radius: 1px 1px 0 0; background: var(--c); }
   .empty { flex: 1; display: grid; place-content: center; text-align: center; color: var(--ink-2); }
 
   .cols { flex: 1; min-height: 0; display: flex; justify-content: space-evenly; gap: 8px; margin-top: 14px; padding: 12px 12px 10px; background: var(--inset); border-radius: 12px; }
@@ -82,8 +116,25 @@
   .col b { font-weight: 600; line-height: 22px; flex: none; }
   .col span { margin-top: 7px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+  /* Aplikace po hodinách */
+  #hours { margin-top: 16px; }
+  #hours:empty { display: none; }
+  #hours .scroll { margin-top: 10px; }
+  .hours { min-width: 1260px; table-layout: auto; border-collapse: separate; border-spacing: 2px; }
+  table.hours th, table.hours td { width: auto; height: 32px; padding: 0 4px; border: 0; text-align: right; white-space: nowrap; font-size: 13px; }
+  table.hours th { height: 24px; color: var(--ink-2); }
+  .hours th:first-child, .hours td:first-child { position: sticky; left: 0; z-index: 1; padding-right: 12px; text-align: left; font-weight: 600; background: var(--opt, #14183c); border-radius: 4px; }
+  .hours td:first-child::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: var(--c, transparent); }
+  .hours td.h { min-width: 32px; text-align: center; border-radius: 4px; background: color-mix(in srgb, var(--c) var(--p, 0%), transparent); }
+  .hours td.zero { color: var(--ink-2); }
+  .hours td.est { color: var(--ink-2); font-style: italic; box-shadow: inset 0 0 0 1px var(--line); }
+  .hours td.now { box-shadow: inset 0 0 0 1px var(--ink-2); }
+  .hours td.now small { display: block; font-size: 11px; line-height: 12px; color: var(--ink-2); font-style: italic; }
+  .hours td.now { line-height: 14px; }
+  .hours td.big { padding-left: 12px; font-weight: 600; }
+
   /* Soubory */
-  #files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
+  #files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 800px), 1fr)); align-items: start; gap: 16px; margin-top: 16px; }
   .file { background: var(--panel); border-radius: 16px; padding: 16px 20px 10px; min-width: 0; }
   .file-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
   .file-arc { flex: none; width: 58px; height: 58px; }
@@ -95,10 +146,11 @@
   .error { color: var(--error); margin-bottom: 8px; }
 
   .scroll { overflow-x: auto; }
-  table { width: 100%; min-width: 610px; table-layout: fixed; border-collapse: collapse; }
+  table { width: 100%; min-width: 760px; table-layout: fixed; border-collapse: collapse; }
   th { padding: 0 12px 0 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--line); }
-  th:nth-child(1) { width: 17%; } th:nth-child(2) { width: 11%; } th:nth-child(8) { width: 13%; }
-  th:nth-child(4), th:nth-child(5), th:nth-child(6), th:nth-child(7) { width: 10%; }
+  th:nth-child(1) { width: 15%; } th:nth-child(2) { width: 9%; } th:nth-child(4) { width: 18%; } th:nth-child(9) { width: 11%; }
+  th:nth-child(5), th:nth-child(6), th:nth-child(7), th:nth-child(8) { width: 8.5%; }
+  th > span { color: var(--ink-2); font-size: 13px; }
   th button { position: relative; height: 32px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--ink-2); font-size: 13px; }
   th button:hover, th[aria-sort] button { color: var(--ink); }
   .arr { position: absolute; left: 100%; padding-left: 2px; }
@@ -114,10 +166,11 @@
 
   #tip { position: fixed; left: 0; top: 0; pointer-events: none; background: #fff; color: #14183c; font-size: 13px; padding: 5px 10px; border-radius: 8px; opacity: 0; z-index: 10; white-space: nowrap; }
 
+  @media (max-width: 1250px) { .tile .ico { display: none; } }
   @media (max-width: 1150px) { .mid { grid-template-columns: 280px minmax(0, 1fr); } .mid .panel:last-child { grid-column: 1 / -1; } }
   @media (max-width: 760px) {
     body { padding: 0; } .shell { border-radius: 0; padding: 16px 12px; min-height: 100vh; }
-    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .tile { padding: 12px; } .tile .ico { display: none; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .tile { padding: 12px; } .tile:last-child { grid-column: 1 / -1; }
     .mid { grid-template-columns: minmax(0, 1fr); }
     .file-head { flex-wrap: wrap; }
   }
@@ -134,6 +187,7 @@
     </div>
   </header>
   <section id="summary"></section>
+  <section id="hours"></section>
   <main id="files"></main>
 </div>
 <div id="tip"></div>
@@ -146,11 +200,12 @@ const FILES = [
   "HyperV_Status.md"
 ];
 const REFRESH_SECONDS = 60;
+const FORECAST_HOURS = 3;   // z kolika posledních celých hodin se počítá tempo pro odhad
 const MAX_SLICES = 7;       // víc aplikací se ve sloupcích "Zbývá podle aplikace" sloučí do "Ostatní"
-const HISTORY_HOURS = 12;   // jak dlouhou historii ukazuje "Vývoj v čase" (sbírá se jen při otevřené stránce)
 
-// Barevná varianta: "modra", "fialova"
-const THEME = "modra";
+// Barevná varianta: "fialova", "modra", "zapad", "zare",
+// AMOLED černé: "cerna-oranzova", "cerna-zelena", "cerna-neon", "cerna-cervena"
+const THEME = "fialova";
 // Zobrazit přepínač variant (volba se pamatuje v prohlížeči)? true / false
 const SHOW_THEME_PICKER = true;
 /* =========================== */
@@ -165,6 +220,27 @@ const pct = (d, r) => (d + r) ? d / (d + r) * 100 : 0;
 const fmtPct = p => p.toFixed(1).replace(".", ",") + " %";
 const isYes = s => /^(yes|ano|true)$/i.test(s || "");
 const sum = (list, key) => list.reduce((a, b) => a + b[key], 0);
+const HOURS = Array.from({ length: 24 }, (_, i) => i);
+const hourLabel = h => `${h}:00–${h + 1}:00`;
+function sumHours(apps) {
+  const ok = apps.filter(a => a.hours);
+  return ok.length ? HOURS.map(h => ok.reduce((n, a) => n + a.hours[h], 0)) : null;
+}
+
+/* ---- odhad do půlnoci ----
+   Tempo = průměr za poslední FORECAST_HOURS celé hodiny + rozběhnutou hodinu (ne dřív, než aplikace dnes začala).
+   Tím tempem se pokračuje, dokud nedojde "zbývá" nebo den. */
+function forecast(a, hour, minute) {
+  if (!a.hours) return null;
+  const now = hour + minute / 60, first = a.hours.findIndex(v => v > 0), left = Math.max(0, a.remaining);
+  const from = Math.max(first, hour - FORECAST_HOURS);
+  const rate = first < 0 ? 0 : a.hours.slice(from, hour + 1).reduce((x, y) => x + y, 0) / Math.max(now - from, 1 / 6);
+  const upTo = t => Math.round(Math.min(left, rate * Math.max(0, t - now)));   // kolik přibude do času t
+  const plan = HOURS.map(h => h < hour ? 0 : upTo(h + 1) - upTo(h));
+  return { rate, plan, total: a.done + upTo(24), missing: left - upTo(24), end: left && rate ? now + left / rate : null };
+}
+const planSum = list => HOURS.map(h => list.reduce((n, a) => n + (a.fc ? a.fc.plan[h] : 0), 0));
+const clock = t => { const m = Math.min(Math.round(t * 60), 1439); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; };
 
 function parseMd(text) {
   const lines = text.split(/\r?\n/);
@@ -175,7 +251,12 @@ function parseMd(text) {
     if ((m = t.match(/^Updated:\s*(.+)$/i))) res.updated = m[1].trim();
     if ((m = t.match(/^All finished:\s*(.+)$/i))) res.finished = m[1].trim();
   }
-  const tbl = lines.map(l => l.trim()).filter(l => l.startsWith("|"));
+  // tabulka pod nadpisem "## Hourly" = řádky po hodinách, všechno ostatní = hlavní tabulka
+  const tbl = [], hourly = []; let inHourly = false;
+  for (const l of lines.map(l => l.trim())) {
+    if (l.startsWith("## ")) inHourly = /^## hourly\b/i.test(l);
+    else if (l.startsWith("|")) (inHourly ? hourly : tbl).push(l);
+  }
   const cells = l => l.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
   if (tbl.length) {
     res.headers = cells(tbl[0]).map(clean);
@@ -195,35 +276,38 @@ function parseMd(text) {
     remaining: num(r[res.col.remaining]),
     limit: res.col.limit >= 0 ? num(r[res.col.limit]) : num(r[res.col.done]) + num(r[res.col.remaining]),
   }));
+  const hours = new Map(hourly.slice(2).map(l => cells(l)).map(c => [clean(c[0]), c.slice(1, 25)]));
+  for (const a of res.apps) {
+    const h = hours.get(a.name);
+    a.hours = h && h.length === 24 && h.every(x => /^\d+$/.test(x)) ? h.map(Number) : null;   // "-" = data nejsou
+  }
+  res.hours = sumHours(res.apps);
+  const u = res.updated.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/);
+  res.day = u ? u[1] : ""; res.hour = u ? +u[2] : 23;   // hodina aktualizace ještě není kompletní
+  // odhad jen pro dnešní report, u staršího už není co předpovídat
+  const today = res.day === new Date().toLocaleDateString("sv-SE");
+  for (const a of res.apps) a.fc = today ? forecast(a, res.hour, +u[3]) : null;
+  res.plan = planSum(res.apps);
   res.done = sum(res.apps, "done");
   res.remaining = sum(res.apps, "remaining");
   return res;
 }
 
 /* ---- barevné varianty ---- */
-const THEMES = { "modra": "Modrá", "fialova": "Fialová" };
+const THEMES = {
+  "fialova": "Fialová", "modra": "Modrá", "zapad": "Západ slunce", "zare": "Polární záře",
+  "cerna-oranzova": "Černá / oranžová", "cerna-zelena": "Černá / zelená", "cerna-neon": "Černá / neon", "cerna-cervena": "Černá / červená",
+};
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); }
 (function initTheme() {
   const sel = document.getElementById("themeSel");
-  const t = [new URLSearchParams(location.search).get("theme"), SHOW_THEME_PICKER && store.get("theme-neon"), THEME].find(x => THEMES[x]) || "modra";
+  const t = [new URLSearchParams(location.search).get("theme"), SHOW_THEME_PICKER && store.get("theme-neon"), THEME].find(x => THEMES[x]) || "fialova";
   applyTheme(t);
   if (!SHOW_THEME_PICKER) { sel.remove(); return; }
   sel.innerHTML = Object.entries(THEMES).map(([k, v]) => `<option value="${k}" ${k === t ? "selected" : ""}>${v}</option>`).join("");
   sel.onchange = () => { applyTheme(sel.value); store.set("theme-neon", sel.value); };
 })();
-
-/* ---- historie pro "Vývoj v čase": { soubor: [[čas, % hotovo], …] } ---- */
-let HISTORY = {}; try { HISTORY = JSON.parse(store.get("history-neon") || "{}") || {}; } catch {}
-function remember(results) {
-  const now = Date.now(), from = now - HISTORY_HOURS * 3600e3;
-  for (const r of results) {
-    const h = (HISTORY[r.name] || []).filter(x => x[0] >= from);
-    if (r.data) h.push([now, +pct(r.data.done, r.data.remaining).toFixed(2)]);
-    HISTORY[r.name] = h;
-  }
-  store.set("history-neon", JSON.stringify(HISTORY));
-}
 
 /* ---- vykreslení ---- */
 const fileColor = name => `var(--c${FILES.indexOf(name) % 4 + 1})`;
@@ -245,6 +329,7 @@ const ICONS = {
   done: `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,
   left: `<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`,
   apps: `<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>`,
+  day: `<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>`,
   files: `<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12.5h5M10 16h5"/>`,
 };
 const tile = (label, value, icon) => `<div class="panel tile"><div><span class="soft">${label}</span><b>${value}</b></div><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg></div></div>`;
@@ -253,31 +338,61 @@ function keys(results) {
   return `<div class="keys">${results.filter(r => r.data).map(r => `<span style="--c:${fileColor(r.name)}">${esc(r.data.title || r.name)}</span>`).join("")}</div>`;
 }
 
-function trend(results) {
-  const series = results.map(r => ({ name: r.name, title: r.data?.title || r.name, pts: HISTORY[r.name] || [] })).filter(s => s.pts.length > 1);
-  if (!series.length) return `<div class="empty"><p>Historie se začíná sbírat.<br>Křivka se objeví po další obnově.</p></div>`;
-  const all = series.flatMap(s => s.pts), t0 = Math.min(...all.map(p => p[0])), t1 = Math.max(...all.map(p => p[0]));
-  let lo = Math.floor(Math.min(...all.map(p => p[1])) / 5) * 5, hi = Math.ceil(Math.max(...all.map(p => p[1])) / 5) * 5;
-  if (hi - lo < 5) hi >= 100 ? lo = hi - 5 : hi = lo + 5;
-  const X = t => (t - t0) / (t1 - t0 || 1) * 100, Y = v => 100 - (v - lo) / (hi - lo) * 100;
-  const steps = [0, .25, .5, .75, 1], time = (t, o) => new Date(t).toLocaleTimeString("cs-CZ", o);
-  const hm = t1 - t0 < 600e3 ? {} : { hour: "2-digit", minute: "2-digit" };
-  const grid = steps.map(f => `<line class="grid" x1="0" x2="100" y1="${f * 100}" y2="${f * 100}"/>`).join("");
-  const lines = series.map((s, i) => {
-    const pts = s.pts.map(p => `${X(p[0]).toFixed(2)},${Y(p[1]).toFixed(2)}`).join(" "), c = fileColor(s.name);
-    return `<defs><linearGradient id="t${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
-      <polygon points="${X(s.pts[0][0])},100 ${pts} ${X(s.pts.at(-1)[0])},100" fill="url(#t${i})"/><polyline points="${pts}" stroke="${c}"/>`;
+// Hotovo po hodinách: sloupce složené podle souborů. Soubor ze staršího dne se nezapočítá.
+function hourlyDay(results) {
+  return results.filter(r => r.data?.hours).map(r => r.data.day).sort().at(-1);
+}
+function hourlyChart(results) {
+  const day = hourlyDay(results), list = results.filter(r => r.data?.hours && r.data.day === day);
+  if (!list.length) return `<div class="empty"><p>Soubory zatím neobsahují hodinová data.</p></div>`;
+  const totals = HOURS.map(h => list.reduce((n, r) => n + r.data.hours[h], 0)), plans = HOURS.map(h => list.reduce((n, r) => n + r.data.plan[h], 0));
+  const max = Math.max(...HOURS.map(h => totals[h] + plans[h]), 4);
+  const raw = max / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const hi = Math.ceil(max / step) * step, ticks = Array.from({ length: Math.round(hi / step) + 1 }, (_, i) => i * step);
+  const y = v => 100 - v / hi * 100;
+  const cols = HOURS.map(h => {
+    const val = (n, p) => p ? (n ? `<b>${fmt(n)}</b> + odhad ${fmt(p)}` : `odhad ${fmt(p)}`) : `<b>${fmt(n)}</b>`;
+    const text = `${hourLabel(h)}: ${val(totals[h], plans[h])}` + (list.length > 1 ? list.map(r => `<br>${esc(r.data.title || r.name)}: ${val(r.data.hours[h], r.data.plan[h])}`).join("") : "");
+    const seg = (r, v, cls) => v ? `<u class="${cls}" style="--c:${fileColor(r.name)};height:${v / hi * 100}%"></u>` : "";
+    return `<div data-tip="${esc(text)}">${list.map(r => seg(r, r.data.hours[h], "")).join("")}${list.map(r => seg(r, r.data.plan[h], "est")).join("")}</div>`;
   }).join("");
-  // neviditelné svislé pásy pro popisky pod myší
-  const bands = 60, hits = Array.from({ length: bands }, (_, i) => {
-    const t = t0 + (t1 - t0) * (i + .5) / bands;
-    const near = series.map(s => [s, s.pts.reduce((a, b) => Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a)]);
-    const text = time(near[0][1][0], {}) + near.map(([s, p]) => `<br>${esc(s.title)}: <b>${fmtPct(p[1])}</b>`).join("");
-    return `<rect x="${i * 100 / bands}" y="0" width="${100 / bands}" height="100" fill="transparent" data-tip="${esc(text)}"/>`;
-  }).join("");
-  return `<div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Vývoj procenta hotové práce v čase">${grid}${lines}${hits}</svg>
-    ${[0, .5, 1].map((f, i) => `<i class="x ${i === 2 ? "last" : ""}" style="left:${f * 100}%">${time(t0 + (t1 - t0) * f, hm)}</i>`).join("")}
-    ${steps.map(f => `<i class="y" style="top:calc((100% - 24px) * ${f})">${fmt(Math.round((hi - (hi - lo) * f) * 10) / 10)} %</i>`).join("")}</div>`;
+  return `<div class="plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ticks.map(v => `<line class="grid" x1="0" x2="100" y1="${y(v)}" y2="${y(v)}"/>`).join("")}</svg>
+    <div class="bars" role="img" aria-label="Počet hotových řádků po hodinách">${cols}</div>
+    ${HOURS.filter(h => h % 3 === 0).map(h => `<i class="x" style="left:${(h + .5) / 24 * 100}%">${h}</i>`).join("")}
+    ${ticks.map(v => `<i class="y" style="top:calc((100% - 24px) * ${y(v) / 100})">${fmt(v)}</i>`).join("")}</div>`;
+}
+// Tabulka aplikace × hodina: skutečnost, odhad zbytku dne a kdy aplikace splní limit
+function renderHours(results) {
+  const day = hourlyDay(results), list = results.filter(r => r.data?.hours && r.data.day === day);
+  if (!list.length) return "";
+  const cells = (hours, plan, now, color) => {
+    const max = Math.max(...hours.map((v, h) => v + plan[h]), 1);
+    return hours.map((v, h) => {
+      const p = plan[h], est = p && !v && h !== now, both = p && (v || h === now), tip = `${hourLabel(h)}: ${v || !p ? `<b>${fmt(v)}</b>` : ""}${v && p ? " + " : ""}${p ? `odhad ${fmt(p)}` : ""}`;
+      const text = est ? fmt(p) : both ? `${fmt(v)}<small>+${fmt(p)}</small>` : v ? fmt(v) : h > now ? "" : "·";
+      return `<td class="h ${est ? "est" : both || h === now ? "now" : v ? "" : "zero"}" style="--c:${color};--p:${Math.round((est ? p * .35 : v) / max * 50)}%" data-tip="${esc(tip)}">${text}</td>`;
+    }).join("");
+  };
+  const when = a => !a.hours ? state(a.state) : a.remaining === 0 ? `<span class="st ok">Hotovo</span>` : !a.fc ? "–" : !a.fc.rate ? `<span class="st run">Stojí</span>`
+    : a.fc.missing ? `Ne, chybí ${fmt(a.fc.missing)}` : `≈ ${clock(a.fc.end)}`;
+  const rows = list.flatMap(r => r.data.apps.map(a => `<tr style="--c:${fileColor(r.name)}"><td>${esc(a.name)}</td>
+    ${a.hours ? cells(a.hours, a.fc?.plan || HOURS.map(() => 0), r.data.hour, fileColor(r.name)) : `<td class="zero" colspan="24" style="text-align:center">hodinová data chybí</td>`}
+    <td class="big">${a.hours ? fmt(a.done) : "–"}</td><td>${a.fc && a.remaining ? fmt(Math.round(a.fc.rate)) : "–"}</td><td class="big">${a.fc ? fmt(a.fc.total) : "–"}</td><td>${fmt(a.limit)}</td><td>${when(a)}</td></tr>`)).join("");
+  const apps = list.flatMap(r => r.data.apps), fc = apps.filter(a => a.fc);
+  const total = `<tr><td>Celkem</td>${cells(sumHours(apps), planSum(apps), Math.max(...list.map(r => r.data.hour)), "var(--a1)")}
+    <td class="big">${fmt(sum(apps, "done"))}</td><td>${fc.length ? fmt(Math.round(fc.reduce((n, a) => n + (a.remaining ? a.fc.rate : 0), 0))) : "–"}</td><td class="big">${fc.length ? fmt(dayEstimate(apps)) : "–"}</td><td>${fmt(sum(apps, "limit"))}</td><td></td></tr>`;
+  return `<div class="panel"><div class="head"><h2>Aplikace po hodinách</h2><span class="soft">Kurzívou odhad podle tempa posledních ${FORECAST_HOURS} hodin</span></div>
+    <div class="scroll"><table class="hours"><thead><tr><th>Aplikace</th>${HOURS.map(h => `<th style="text-align:center">${h}</th>`).join("")}<th>Hotovo</th><th>Tempo/h</th><th>Odhad za den</th><th>Limit</th><th>Splní limit</th></tr></thead>
+    <tbody>${rows}${total}</tbody></table></div></div>`;
+}
+const dayEstimate = apps => apps.reduce((n, a) => n + (a.fc ? a.fc.total : a.done), 0);
+
+// Malý graf v tabulce, měřítko má každý řádek vlastní
+function spark(hours, current, color) {
+  if (!hours) return "–";
+  const max = Math.max(...hours, 1);
+  return `<div class="spark" style="--c:${color}" role="img" aria-label="Hotovo po hodinách">${hours.map((v, h) =>
+    `<div data-tip="${hourLabel(h)}: &lt;b&gt;${fmt(v)}&lt;/b&gt;">${v ? `<u class="${h === current ? "part" : ""}" style="height:${v / max * 100}%"></u>` : ""}</div>`).join("")}</div>`;
 }
 
 // Zbývá podle aplikace: největší první, zbytek -> "Ostatní"
@@ -303,10 +418,11 @@ function renderSummary(results) {
       ${tile("Zbývá", fmt(rem), "left")}
       ${tile("Dokončené aplikace", `${apps.filter(a => a.remaining === 0).length} <small>/ ${apps.length}</small>`, "apps")}
       ${tile("Dokončené soubory", `${data.filter(d => isYes(d.finished)).length} <small>/ ${results.length}</small>`, "files")}
+      ${tile("Odhad za celý den", apps.some(a => a.fc) ? `${fmt(dayEstimate(apps))} <small>/ ${fmt(done + rem)}</small>` : "–", "day")}
     </div>
     <div class="mid">
       <div class="panel"><h2>Celkem hotovo</h2>${arc("main-arc", p, 8, "var(--a1)", "var(--a2)", `<b>${fmtPct(p)}</b><span class="soft">zbývá ${fmt(rem)}</span>`)}</div>
-      <div class="panel"><div class="head"><h2>Vývoj v čase</h2>${keys(results)}</div>${trend(results)}</div>
+      <div class="panel"><div class="head"><h2>Hotovo po hodinách</h2>${keys(results)}</div>${hourlyChart(results)}</div>
       <div class="panel"><div class="head"><h2>Zbývá podle aplikace</h2>${keys(results)}</div>${remainingCols(results)}</div>
     </div>`;
 }
@@ -318,7 +434,7 @@ function state(s) {
   return esc(s.replace(/✅\uFE0F?/, "hotovo"));
 }
 
-const COLS = [["app","Aplikace"],["source","Zdroj"],["progress","Průběh"],["done","Hotovo","num"],["remaining","Zbývá","num"],["share","Podíl","num"],["limit","Limit","num"],["state","Stav"]];
+const COLS = [["app","Aplikace"],["source","Zdroj"],["progress","Průběh"],["hours","Po hodinách"],["done","Hotovo","num"],["remaining","Zbývá","num"],["share","Podíl","num"],["limit","Limit","num"],["state","Stav"]];
 
 function renderFile(name, d) {
   const p = pct(d.done, d.remaining), finished = isYes(d.finished), c = fileColor(name);
@@ -327,6 +443,7 @@ function renderFile(name, d) {
     return `<tr>
       <td class="app">${esc(a.name)}</td><td class="dim">${esc(a.source)}</td>
       <td class="prog"><div>${bar(ap, full)}<span>${Math.floor(ap)} %</span></div></td>
+      <td>${spark(a.hours, d.hour, c)}</td>
       <td class="num">${fmt(a.done)}</td><td class="num">${fmt(a.remaining)}</td>
       <td class="num dim">${full ? "–" : fmtPct(a.remaining / d.remaining * 100)}</td>
       <td class="num">${fmt(a.limit)}</td><td>${state(a.state)}</td></tr>`;
@@ -335,6 +452,7 @@ function renderFile(name, d) {
   const foot = `<tr>
       <td>${t ? esc(t[d.col.app].replace(/^total/i, "Celkem")) : "Celkem"}</td><td></td>
       <td class="prog"><div>${bar(p, d.apps.length && !d.remaining)}<span>${fmtPct(p)}</span></div></td>
+      <td>${spark(d.hours, d.hour, c)}</td>
       <td class="num">${fmt(d.done)}</td><td class="num">${fmt(d.remaining)}</td><td></td>
       <td class="num">${fmt(sum(d.apps, "limit"))}</td><td>${t && d.col.state >= 0 ? state(t[d.col.state]) : ""}</td></tr>`;
   return `<section class="file">
@@ -363,6 +481,7 @@ function sortedApps(file, apps) {
   return [...apps].sort((a, b) => { const x = f(a), y = f(b); return (typeof x === "string" ? x.localeCompare(y, "cs") : x - y) * m; });
 }
 function th(file, key, label, cls = "") {
+  if (!SORT_KEYS[key]) return `<th class="${cls}"><span>${label}</span></th>`;
   const s = SORT[file], dir = s && s.key === key ? s.dir : "";
   return `<th class="${cls}" ${dir ? `aria-sort="${dir === "asc" ? "ascending" : "descending"}"` : ""}><button data-file="${esc(file)}" data-key="${key}">${label}<span class="arr">${dir === "asc" ? "↑" : dir === "desc" ? "↓" : ""}</span></button></th>`;
 }
@@ -381,6 +500,7 @@ document.addEventListener("click", e => {
 
 function render(results) {
   document.getElementById("summary").innerHTML = renderSummary(results);
+  document.getElementById("hours").innerHTML = renderHours(results);
   document.getElementById("files").innerHTML = results.map(r => r.data ? renderFile(r.name, r.data)
     : `<section class="file"><div class="file-head"><h2>${esc(r.name)}</h2></div><p class="error">${loadError(r)}</p></section>`).join("");
 }
@@ -394,7 +514,6 @@ async function loadAll() {
     } catch (e) { return { name, error: e.message }; }
   }));
   LAST = results;
-  remember(results);
   render(results);
   document.getElementById("loaded").textContent = new Date().toLocaleTimeString("cs-CZ");
 }
